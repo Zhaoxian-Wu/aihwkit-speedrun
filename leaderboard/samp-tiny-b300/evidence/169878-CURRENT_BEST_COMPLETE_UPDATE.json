@@ -1,0 +1,146 @@
+{
+  "job": 169878,
+  "audit_path": "report/2026-10-31-llama-sout-performance/cached-adjacent-training-replicate2-independent-audit/G3_CACHED_ADJACENT_TRAINING_REPLICATE2_RESULTS.json",
+  "cached_parallel_enabled": true,
+  "final_ADC_enabled": true,
+  "final_ADC_variant": 8,
+  "owner_partition_parts": 8,
+  "math_library_sha256": "8d868c6e3d49cac683109d24cd7eab4ae3042fc358c9c2163d7e4743494f4cf5",
+  "qualified_CUDA_library_sha256": "df90168f2eb9a48d0d736b5706a780e0be39cd92b6d9e24581f82190a28f0ba5",
+  "native_host_library_sha256": "2f009c47ea728ce49c17a7b8b0cefcb4b2a5bd2cd9f8f88380f64b6c394a7d9a",
+  "goal_active": true,
+  "production_changed": false,
+  "selection": "Both independent complete33-update matched gates must beat both own oldscan raw-baseline brackets including all cleanup. Canonical job/seconds fixed to replicate2 before submission, regardless of fastest repeat; no third statistical retry or cross-job baseline splicing.",
+  "full_budget_convergence_verified": false,
+  "native_RNG_cross_process_bitwise_guarantee": false,
+  "DAC_event_enabled": true,
+  "DAC_variant": 1,
+  "DAC_native_library_sha256": "e312c1068db02cf91ee1b305ffd083e3af9a611ac607ca1698f7c5dcdfe4011d",
+  "DAC_pool_library_sha256": "a60f2e5ac5900797690a8805c8c8ae9a1d6e409b831c5be6498b1f3ae91be43f",
+  "DAC_math_library_sha256": "bba2e2b1e41395cc481fc415d2bb42bfd36e090ad74e27ffbd3d6ebf42fdb147",
+  "mapping_cache_enabled": true,
+  "trig_reuse_enabled": true,
+  "DAC_compact_enabled": true,
+  "DAC_compact_native_library_sha256": "9bffc485f2ae54de7aff3dfc917dcd2b4c8d85821b76722b65e4c61b76dca3fd",
+  "DAC_compact_CUDA_library_sha256": "748c5ad73627b688d6222f548c2feeed7d2e47e9ba7c59ac5874c20608a58506",
+  "DAC_compact_aux_library_sha256": "0a38058b7b9040e79f30ed0c1bab1e45d12e6ed424f5786c802e45e20b2d1c8d",
+  "DAC_compact_row_capacity": 32768,
+  "DAC_compact_workspace_GiB": 20,
+  "prior_selected_job": 164973,
+  "audit_sha256": "14957055fbd215c020040210451dffc47a369a2e0499252719b65270bfa56118",
+  "DAC_compact_warp_row_enabled": true,
+  "corrected_profiler_accounting_in_frozen_protocol": true,
+  "limitations": [
+    "Two independent matched gates on g3-compute-16 and04, six prespecified primary samples per arm; directional replication, not a formal confidence interval.",
+    "Only own same-job brackets establish the scan change; process/native stochastic and node variation prevent causal comparisons of cross-job absolute seconds or ratios.",
+    "Canonical timing is prespecified second job169878 even though first169853 is faster; retain both and their complete ratios.",
+    "Original33-update/688LRwarm4/fixed128x40eval/restore4/15nativewrite and cleanup verified; no full688 or multiseed convergence claim.",
+    "Within-process deterministic gradient and named-RNG proofs do not guarantee cross-process native stochastic trajectories or larger-scale performance."
+  ],
+  "DAC_compact_weight_L2_hint_enabled": true,
+  "DAC_compact_ptxscan_enabled": true,
+  "replicated_complete_step_qualification": true,
+  "replication_decision_path": "report/2026-10-31-llama-sout-performance/CACHED_ADJACENT_TRAINING_REPLICATION_DECISION.json",
+  "replicated_matched_gates": [
+    {
+      "job": 169853,
+      "audit_path": "report/2026-10-31-llama-sout-performance/cached-adjacent-training-independent-audit/G3_CACHED_ADJACENT_TRAINING_RESULTS.json",
+      "audit_sha256": "855381ef827a08e8fe375284c495fd075eb7401a58f412dea443004489984dc2",
+      "source_manifest_sha256": "b18824b7831180e3e95ac70fd4c053b49bb67714958a512ab030588c598b5e34",
+      "seconds": 1.6163973290081644,
+      "baseline_raw_seconds": [
+        1.635982423031237,
+        1.6323060975410044
+      ],
+      "reduction_percent": [
+        1.1971457484723058,
+        0.9746191940841142
+      ],
+      "digital_seconds": [
+        1.3599172804970294,
+        1.3586223405436613
+      ],
+      "ratio_to_own_digital": [
+        1.1885997421971102,
+        1.1897326289816144
+      ],
+      "passed": true,
+      "raw_files_verified": 118,
+      "new_scan_calls": [
+        485,
+        0
+      ]
+    },
+    {
+      "job": 169878,
+      "audit_path": "report/2026-10-31-llama-sout-performance/cached-adjacent-training-replicate2-independent-audit/G3_CACHED_ADJACENT_TRAINING_REPLICATE2_RESULTS.json",
+      "audit_sha256": "14957055fbd215c020040210451dffc47a369a2e0499252719b65270bfa56118",
+      "source_manifest_sha256": "b18824b7831180e3e95ac70fd4c053b49bb67714958a512ab030588c598b5e34",
+      "seconds": 1.7009412878983174,
+      "baseline_raw_seconds": [
+        1.7170533280004747,
+        1.7071065119816922
+      ],
+      "reduction_percent": [
+        0.9383540883334041,
+        0.36115052224936495
+      ],
+      "digital_seconds": [
+        1.3723370890365914,
+        1.3674962230143137
+      ],
+      "ratio_to_own_digital": [
+        1.2394486030341225,
+        1.2438361870930839
+      ],
+      "passed": true,
+      "raw_files_verified": 118,
+      "new_scan_calls": [
+        487,
+        0
+      ]
+    }
+  ],
+  "candidate_arithmetic_mean_of_two_medians_seconds": 1.658669308453241,
+  "replication_ratio_to_own_digital_range": [
+    1.1885997421971102,
+    1.2438361870930839
+  ],
+  "timing_reporting_rule": "Both independent complete33-update matched gates must beat both own oldscan raw-baseline brackets including all cleanup. Canonical job/seconds fixed to replicate2 before submission, regardless of fastest repeat; no third statistical retry or cross-job baseline splicing.",
+  "CPU_governor": "performance",
+  "digital_CPU_governor": "performance",
+  "same_reserved_CPU_threads_all_arms": 4,
+  "prior_PTXscan_replication_decision_path": "report/2026-10-31-llama-sout-performance/DAC_PTXSCAN_TRAINING_REPLICATION_DECISION.json",
+  "seconds": 1.7009170349920169,
+  "ratio_to_digital": [
+    1.239430930330751,
+    1.2438184518292545
+  ],
+  "cached_adjacent32_enabled": true,
+  "cached_adjacent_native_library_sha256": "eb058d840e8c40b0889a8061a46fa0b9118ec2641936d4d9d05a0a0e938274f6",
+  "model_quality_audit_path": "report/2026-10-31-llama-sout-performance/G3_CACHED_ADJACENT_GRAD_MODEL_QUALITY_RESULTS.json",
+  "model_quality_audit_sha256": "9a86547895ef9381ef486cdaa5fe7beb3bd3d55f546138d4e53fa3f3f38315d8",
+  "seconds_including_amortized_DAC_final_flush": 1.7009175387493363,
+  "ratio_to_digital_including_amortized_DAC_final_flush": [
+    1.2394312974106203,
+    1.2438188202085678
+  ],
+  "seconds_including_amortized_compact_and_DAC_final_cleanup": 1.7009412878983174,
+  "ratio_to_digital_including_amortized_compact_and_DAC_final_cleanup": [
+    1.2394486030341225,
+    1.2438361870930839
+  ],
+  "same_job_oldscan_raw_bracket_seconds": [
+    1.7170533280004747,
+    1.7071065119816922
+  ],
+  "same_job_reduction_percent_including_final_cleanup": [
+    0.9383540883334041,
+    0.36115052224936495
+  ],
+  "same_job_digital_seconds": [
+    1.3723370890365914,
+    1.3674962230143137
+  ],
+  "prior_CPU_governor_replication_decision_path": "report/2026-10-31-llama-sout-performance/CPU_GOVERNOR_TRAINING_REPLICATION_DECISION.json"
+}

@@ -1,0 +1,68 @@
+{
+  "UTC": "2026-11-17T16:23:49.012535+00:00",
+  "selected": true,
+  "whole_step_speed_verified": true,
+  "matched_gates": [
+    {
+      "job": 164862,
+      "audit_path": "report/2026-10-31-llama-sout-performance/cpu-governor-training-independent-audit/G3_CPU_GOVERNOR_TRAINING_RESULTS.json",
+      "audit_sha256": "77ad14097877f2effaaa026ee157c3cd6643c4f7fb73984b8b27dfdc71d121ab",
+      "source_manifest_sha256": "591b8527e61b398e393f7b9f5e668fbf49020cbd405ee8c5e218099b05390d4f",
+      "seconds": 1.6272833352603342,
+      "baseline_raw_seconds": [
+        1.6548575604974758,
+        1.6434217139903922
+      ],
+      "reduction_percent": [
+        1.6662597371131072,
+        0.9819986308244877
+      ],
+      "digital_seconds": [
+        1.359758454025723,
+        1.3594315170194022
+      ],
+      "ratio_to_own_digital": [
+        1.1967444147470256,
+        1.1970322262560205
+      ],
+      "passed": true,
+      "raw_files_verified": 91
+    },
+    {
+      "job": 164973,
+      "audit_path": "report/2026-10-31-llama-sout-performance/cpu-governor-training-replicate2-independent-audit/G3_CPU_GOVERNOR_TRAINING_RESULTS.json",
+      "audit_sha256": "1a2f527d4f9012b5b9798c521a437d972352dcfe6ca4092c9469a1b9a81a3569",
+      "source_manifest_sha256": "591b8527e61b398e393f7b9f5e668fbf49020cbd405ee8c5e218099b05390d4f",
+      "seconds": 1.6305822174428173,
+      "baseline_raw_seconds": [
+        1.6567957009829115,
+        1.6652552624873351
+      ],
+      "reduction_percent": [
+        1.582179596708444,
+        2.082145952370562
+      ],
+      "digital_seconds": [
+        1.3596982274902984,
+        1.3596299895143602
+      ],
+      "ratio_to_own_digital": [
+        1.1992236104128124,
+        1.1992837978112245
+      ],
+      "passed": true,
+      "raw_files_verified": 91
+    }
+  ],
+  "canonical_replicate": 2,
+  "timing_reporting_rule": "Only both independent complete gates passing both own raw-baseline brackets permit selection. Canonical timing is confirmatory replicate2 irrespective of faster/slower; retain both gates, own Performance digital ratios, arithmetic mean and full ranges. No third statistical retry.",
+  "arithmetic_mean_of_two_medians_seconds": 1.6289327763515757,
+  "ratio_to_own_Performance_digital_range": [
+    1.1967444147470256,
+    1.1992837978112245
+  ],
+  "no_third_statistical_retry": true,
+  "production_changed": false,
+  "goal_complete": false,
+  "next": "Retain both gates and inspect remaining complete-step bottlenecks; qualify39M separately. No full-budget or multi-seed convergence claim."
+}

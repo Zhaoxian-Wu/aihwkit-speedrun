@@ -1,0 +1,22 @@
+{
+  "job": 164195,
+  "leaderboard_id": "LB-017",
+  "technique": "weight-load-locality",
+  "source_files_verified": 21,
+  "files_added": 2,
+  "files_changed": 2,
+  "paths": [
+    "src/rpucuda/cuda/runtime_performance/dac_compact/aux-build/dac_compact_aux.cu",
+    "src/rpucuda/cuda/runtime_performance/dac_compact/aux-build/dac_compact_aux.inc",
+    "src/rpucuda/cuda/runtime_performance/techniques/weight-load-locality.md",
+    "tools/runtime_performance/controls/dac_weightcache_model_controls.py",
+    "tools/runtime_performance/controls/dac_weightcache_native_dependency_proof.py"
+  ],
+  "passed": 39,
+  "actual_CUDA_passed": 21,
+  "skipped": 3,
+  "user_changes_preserved": true,
+  "native_extensions_unchanged": true,
+  "validation_scope": "source-byte recovery plus current-runtime CUDA smoke; no new candidate build or training claim",
+  "commit": "843cad566dc7345ef68716314d612cdc7589dff2"
+}

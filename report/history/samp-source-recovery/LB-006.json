@@ -1,0 +1,20 @@
+{
+  "job": 129266,
+  "leaderboard_id": "LB-006",
+  "technique": "loss-row-statistics",
+  "source_files_verified": 2,
+  "files_added": 2,
+  "files_changed": 0,
+  "paths": [
+    "src/rpucuda/cuda/runtime_performance/common/nll_row_stats.cu",
+    "src/rpucuda/cuda/runtime_performance/techniques/loss-row-statistics.md",
+    "tools/runtime_performance/controls/nll_row_stats_model.py"
+  ],
+  "passed": 39,
+  "actual_CUDA_passed": 21,
+  "skipped": 3,
+  "user_changes_preserved": true,
+  "native_extensions_unchanged": true,
+  "validation_scope": "source-byte recovery plus current-runtime CUDA smoke; no new candidate build or training claim",
+  "commit": "cdf5bbb1ce9a604eecbe253d7c66156d023c1d39"
+}

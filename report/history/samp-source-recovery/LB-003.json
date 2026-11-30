@@ -1,0 +1,23 @@
+{
+  "job": 120888,
+  "leaderboard_id": "LB-003",
+  "technique": "bm-first-round",
+  "source_files_verified": 11,
+  "files_added": 3,
+  "files_changed": 2,
+  "paths": [
+    "src/rpucuda/cuda/runtime_performance/common/bm_warm0_io_hook.cpp",
+    "src/rpucuda/cuda/runtime_performance/techniques/bm-first-round.md",
+    "tools/runtime_performance/controls/bm_acceleration.py",
+    "tools/runtime_performance/controls/bm_flags.py",
+    "tools/runtime_performance/controls/bm_warm0.py",
+    "tools/runtime_performance/controls/bm_warm0_model.py"
+  ],
+  "passed": 39,
+  "actual_CUDA_passed": 21,
+  "skipped": 3,
+  "user_changes_preserved": true,
+  "native_extensions_unchanged": true,
+  "validation_scope": "source-byte recovery plus current-runtime CUDA smoke; no new candidate build or training claim",
+  "commit": "e8374dbae73da53830dd7b033d3feea00493424b"
+}

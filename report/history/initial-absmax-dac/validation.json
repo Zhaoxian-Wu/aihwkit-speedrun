@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "source_files_byte_exact": 8,
+  "evidence_files_byte_exact": 2,
+  "all_10_shape_cuda_and_wall_medians_recomputed": true,
+  "python_310_syntax_valid": true,
+  "bindings_passed": 39,
+  "real_cuda_cases_passed": 21,
+  "other_skipped": 3,
+  "user_staged_diff_preserved": true,
+  "user_file_bytes_preserved": true,
+  "native_extension_bytes_preserved": true,
+  "gpu_candidate_rebuilt_or_requalified": false,
+  "speed_results_are_original_component_measurements": true
+}

@@ -1,0 +1,75 @@
+{
+  "updated_utc": "2026-11-15T23:05:55.286184+00:00",
+  "job": 159067,
+  "phase": "terminal_audited",
+  "independent_audit_sha256": "18b58297869f85b8fb5f1d4459c7c2951c5ec2121d8f3de2eee0ff584ab5e178",
+  "whole_step_measurement_verified": true,
+  "stable_gain_against_both_matched_OFF_brackets": true,
+  "candidate_complete_update_seconds": 1.957950585987419,
+  "disabled_seconds": [
+    1.9806824440020137,
+    1.9878883404890075
+  ],
+  "digital_seconds": [
+    1.3664918569847941,
+    1.3666590405046009
+  ],
+  "reduction_percent_vs_disabled_brackets": [
+    1.1476780684067878,
+    1.506007852243052
+  ],
+  "ratio_to_digital": [
+    1.4328300428424772,
+    1.4326547646181742
+  ],
+  "prior_best": {
+    "job": 152331,
+    "seconds": 1.9781451020098757,
+    "ratio_to_digital": [
+      1.4486550786713617,
+      1.449034311062043
+    ],
+    "audit_path": "report/2026-10-31-llama-sout-performance/cached-parallel-training-independent-audit/G3_CACHED_PARALLEL_TRAINING_RESULTS.json",
+    "cached_parallel_enabled": true,
+    "final_ADC_enabled": false,
+    "goal_active": true,
+    "production_changed": false
+  },
+  "isolated_best": {
+    "job": 159067,
+    "seconds": 1.957950585987419,
+    "ratio_to_digital": [
+      1.4328300428424772,
+      1.4326547646181742
+    ],
+    "audit_path": "report/2026-10-31-llama-sout-performance/wide-adc-parallel-training-independent-audit/G3_WIDE_ADC_PARALLEL_TRAINING_RESULTS.json",
+    "cached_parallel_enabled": true,
+    "final_ADC_enabled": true,
+    "final_ADC_variant": 4,
+    "math_library_sha256": "61b25718e05d2823b9648a5cd49c71c73647a36ac8132b3126bba99e2c138bfd",
+    "goal_active": true,
+    "production_changed": false,
+    "selection": "New isolated recipe accepted for measured reduction against both same-job ADC-OFF brackets, not selected from cross-job minima.",
+    "full_budget_convergence_verified": false,
+    "native_RNG_cross_process_bitwise_guarantee": false
+  },
+  "production_changed": false,
+  "goal_active": true,
+  "full_budget_convergence_verified": false,
+  "admission": "Existing fullb80GA6T1024/full128x40/restore4 cap225/free228; actual complete-step peak verified.",
+  "candidate_peak_allocated_GiB": 122.88901853561401,
+  "candidate_resume": {
+    "step": 4,
+    "save_seconds": 2.4928431269945577,
+    "resume_seconds": 11.454019702970982,
+    "exact_physical_restore": true,
+    "exact_io_restore": true,
+    "native_rng_bitwise_guarantee": false
+  },
+  "native_RNG_cross_process_bitwise_guarantee": false,
+  "limitations": [
+    "One job, six prespecified primary updates27-32; stochastic process lifetimes can vary. No multi-seed convergence or portable speed guarantee.",
+    "Same-job matched medians support the isolated recipe; isolated kernel speed, cross-job minima and sums of historical percentages are not causal whole-step evidence."
+  ],
+  "next": "New isolated integer-index32 variant5 CPU proof and SASS review, then bounded component timing vs qualified variant4 before any native/model promotion."
+}

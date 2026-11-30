@@ -1,0 +1,25 @@
+{
+  "job": 139569,
+  "leaderboard_id": "LB-007",
+  "technique": "autograd-thread-rows",
+  "source_files_verified": 15,
+  "files_added": 6,
+  "files_changed": 1,
+  "paths": [
+    "src/rpucuda/cuda/runtime_performance/common/bm_first_sparse_io_hook.cpp",
+    "src/rpucuda/cuda/runtime_performance/common/flag_first_sparse_cached.cu",
+    "src/rpucuda/cuda/runtime_performance/common/flag_sparse_256.cu",
+    "src/rpucuda/cuda/runtime_performance/common/flag_thread_rows.cu",
+    "src/rpucuda/cuda/runtime_performance/common/thread_rows_bm_hook.cpp",
+    "src/rpucuda/cuda/runtime_performance/techniques/autograd-thread-rows.md",
+    "tools/runtime_performance/controls/bm_flags.py",
+    "tools/runtime_performance/controls/bm_thread_rows.py"
+  ],
+  "passed": 39,
+  "actual_CUDA_passed": 21,
+  "skipped": 3,
+  "user_changes_preserved": true,
+  "native_extensions_unchanged": true,
+  "validation_scope": "source-byte recovery plus current-runtime CUDA smoke; no new candidate build or training claim",
+  "commit": "99c1b3a5d8c782fbb27b2395abe2847345e0e38c"
+}

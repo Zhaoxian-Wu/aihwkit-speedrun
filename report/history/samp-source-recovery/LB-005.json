@@ -1,0 +1,20 @@
+{
+  "job": 121426,
+  "leaderboard_id": "LB-005",
+  "technique": "fused-nll",
+  "source_files_verified": 2,
+  "files_added": 2,
+  "files_changed": 0,
+  "paths": [
+    "src/rpucuda/cuda/runtime_performance/common/nll_sparse_backward.cu",
+    "src/rpucuda/cuda/runtime_performance/techniques/fused-nll.md",
+    "tools/runtime_performance/controls/nll_sparse.py"
+  ],
+  "passed": 39,
+  "actual_CUDA_passed": 21,
+  "skipped": 3,
+  "user_changes_preserved": true,
+  "native_extensions_unchanged": true,
+  "validation_scope": "source-byte recovery plus current-runtime CUDA smoke; no new candidate build or training claim",
+  "commit": "1f9f0cdba6098adc0af6efb151abf3c36cca51c1"
+}

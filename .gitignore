@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+*.so
+*.o
+*.a
+*.pt
+*.pth
+*.ckpt
+*.nsys-rep
+*.qdrep
+/aihwkit
+/outputs/
+/benchmarks/pulse_update_rng/results/

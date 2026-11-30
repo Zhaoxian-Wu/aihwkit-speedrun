@@ -1,0 +1,23 @@
+{
+  "job": 160123,
+  "leaderboard_id": "LB-011",
+  "technique": "adc-owner-partitions",
+  "source_files_verified": 8,
+  "files_added": 5,
+  "files_changed": 0,
+  "paths": [
+    "src/rpucuda/cuda/runtime_performance/adc_math/gaussian_adc_owner_partitions.cu",
+    "src/rpucuda/cuda/runtime_performance/adc_math/gaussian_adc_owner_partitions.inc",
+    "src/rpucuda/cuda/runtime_performance/adc_math/owner_partition_tables.inc",
+    "src/rpucuda/cuda/runtime_performance/adc_owner_host/native_ephemeral.cpp",
+    "src/rpucuda/cuda/runtime_performance/techniques/adc-owner-partitions.md",
+    "tools/runtime_performance/controls/final_adc_owner_native.py"
+  ],
+  "passed": 39,
+  "actual_CUDA_passed": 21,
+  "skipped": 3,
+  "user_changes_preserved": true,
+  "native_extensions_unchanged": true,
+  "validation_scope": "source-byte recovery plus current-runtime CUDA smoke; no new candidate build or training claim",
+  "commit": "54b1369534366e189f41883b8405cddee39cb64a"
+}

@@ -1,0 +1,55 @@
+{
+  "review_utc": "2026-11-17T08:37:00.567592+00:00",
+  "job": 163694,
+  "selected": true,
+  "stable_gain_against_both_current_trig_EP8_brackets": true,
+  "raw_median_seconds": 1.7260748639819212,
+  "median_seconds_including_compact_and_DAC_cleanup": 1.726085933860194,
+  "baseline_bracket_seconds": [
+    1.8360148840001784,
+    1.8381519890099298
+  ],
+  "digital_seconds": [
+    1.360282719018869,
+    1.3593782805255614
+  ],
+  "reduction_percent_including_cleanup": [
+    5.9873670468552636,
+    6.096669688892109
+  ],
+  "ratio_to_digital_including_cleanup": [
+    1.2689170491742832,
+    1.269761300874144
+  ],
+  "alternating_secondary_reduction_percent": 8.20606135449079,
+  "native_and_deterministic20_gradient_and_complete_update_qualified": true,
+  "complete_fixed_eval_and_restore_verified": true,
+  "losses": {
+    "baseline-first": {
+      "train_loss": 8.727907992899418,
+      "train_accuracy": 0.053864861227339134,
+      "val_loss": 8.727641940116882,
+      "val_accuracy": 0.054162217158591375
+    },
+    "candidate-pure": {
+      "train_loss": 8.72862447053194,
+      "train_accuracy": 0.050914192892378196,
+      "val_loss": 8.728380717337132,
+      "val_accuracy": 0.051248741801828146
+    }
+  },
+  "original_Slurm_state_and_failure_preserved": true,
+  "CPU_profile_count_fix_only": true,
+  "completed_GPU_work_replayed": false,
+  "result_sha256": "7008e32196a520a4c16c50df6941743c3eb538352552898890847971411ab0df",
+  "current_best_sha256": "189092280352c3fdd97a237ecae9e0cc114f8ea873d1671e96ad902a6713cebe",
+  "prior_best_backup": "CURRENT_BEST_COMPLETE_UPDATE_BEFORE_DAC_COMPACT_163694.json",
+  "limits": [
+    "Six predeclared primary updates per arm; profile33 excluded. Cross-process native device RNG is not bitwise matched.",
+    "Short-run evaluation retained, no full688 convergence or multiple seeds verified.",
+    "Default-off isolated candidate, no global AIHWKit or production installation."
+  ],
+  "next": "Optimize the now-measured157.568ms ordered-compaction scan/barrier cost without changing original DAC math, stable ascending-K order, cap32768 or native dot; first CPU integer/layout/real-CUB contract, then only a fresh changed-component GPU gate. Preserve current163694 baseline and completed evidence; no automatic GPU replay.",
+  "goal_complete": false,
+  "production_changed": false
+}

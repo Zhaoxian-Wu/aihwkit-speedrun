@@ -1,0 +1,31 @@
+{
+  "job": 160979,
+  "leaderboard_id": "LB-012",
+  "technique": "dac-event-pool",
+  "source_files_verified": 15,
+  "files_added": 13,
+  "files_changed": 0,
+  "paths": [
+    "src/rpucuda/cuda/runtime_performance/dac_event/event-native-build/dac_event_pool.hpp",
+    "src/rpucuda/cuda/runtime_performance/dac_event/event-native-build/dac_event_pool_cuda.cpp",
+    "src/rpucuda/cuda/runtime_performance/dac_event/event-native-build/legacy-native-parent/prepared_dac_interval_native.cpp",
+    "src/rpucuda/cuda/runtime_performance/dac_event/event-native-build/legacy-native-parent/qualified-manager-parent.cpp",
+    "src/rpucuda/cuda/runtime_performance/dac_event/event-native-build/legacy-native-parent/rpu_pulsed_meta_parameter.h",
+    "src/rpucuda/cuda/runtime_performance/dac_event/event-native-build/legacy-native-parent/sout_prepared_head.h",
+    "src/rpucuda/cuda/runtime_performance/dac_event/event-native-build/prepared_dac_event_native.cpp",
+    "src/rpucuda/cuda/runtime_performance/dac_event/event-native-build/prepared_dac_interval.cu",
+    "src/rpucuda/cuda/runtime_performance/dac_event/event-native-build/prepared_dac_native_math.cuh",
+    "src/rpucuda/cuda/runtime_performance/dac_event/event-native-build/prepared_dac_workspace.cu",
+    "src/rpucuda/cuda/runtime_performance/dac_event/event-native-build/prepared_dac_workspace.inc",
+    "src/rpucuda/cuda/runtime_performance/dac_event/event-native-build/sout_prepared_head.h",
+    "src/rpucuda/cuda/runtime_performance/techniques/dac-event-pool.md",
+    "tools/runtime_performance/controls/dac_event_model_controls.py"
+  ],
+  "passed": 39,
+  "actual_CUDA_passed": 21,
+  "skipped": 3,
+  "user_changes_preserved": true,
+  "native_extensions_unchanged": true,
+  "validation_scope": "source-byte recovery plus current-runtime CUDA smoke; no new candidate build or training claim",
+  "commit": "8b9544788d5d78c000b9807085c13f667281d991"
+}

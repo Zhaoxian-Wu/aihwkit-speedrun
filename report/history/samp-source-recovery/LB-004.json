@@ -1,0 +1,25 @@
+{
+  "job": 121291,
+  "leaderboard_id": "LB-004",
+  "technique": "bm-classification-cache",
+  "source_files_verified": 16,
+  "files_added": 4,
+  "files_changed": 3,
+  "paths": [
+    "src/rpucuda/cuda/runtime_performance/common/bm_cached_io_hook.cpp",
+    "src/rpucuda/cuda/runtime_performance/common/flag_cached_classification.cu",
+    "src/rpucuda/cuda/runtime_performance/common/row_reuse_flags_view.cpp",
+    "src/rpucuda/cuda/runtime_performance/techniques/bm-classification-cache.md",
+    "tools/runtime_performance/controls/bm_acceleration.py",
+    "tools/runtime_performance/controls/bm_cached.py",
+    "tools/runtime_performance/controls/bm_flags.py",
+    "tools/runtime_performance/controls/row_reuse.py"
+  ],
+  "passed": 39,
+  "actual_CUDA_passed": 21,
+  "skipped": 3,
+  "user_changes_preserved": true,
+  "native_extensions_unchanged": true,
+  "validation_scope": "source-byte recovery plus current-runtime CUDA smoke; no new candidate build or training claim",
+  "commit": "a249d063f9ada08e5fded6e812e51da7bc59867c"
+}

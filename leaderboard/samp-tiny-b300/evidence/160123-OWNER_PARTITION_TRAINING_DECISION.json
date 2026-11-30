@@ -1,0 +1,85 @@
+{
+  "updated_utc": "2026-11-16T06:32:20.476551+00:00",
+  "job": 160123,
+  "phase": "terminal_audited",
+  "independent_audit_sha256": "8078aa5adf301dcc60442381f081d8016f97f7f5f32bddd5ba2bbeee22a22d2c",
+  "whole_step_measurement_verified": true,
+  "stable_gain_against_both_ADC8_brackets": true,
+  "retain_owner_part4_in_isolated_best": true,
+  "candidate_complete_update_seconds": 1.8597334729856811,
+  "ADC8_seconds": [
+    1.9135330059798434,
+    1.9126025385048706
+  ],
+  "digital_seconds": [
+    1.3580817350302823,
+    1.3589059840305708
+  ],
+  "reduction_percent_vs_ADC8_brackets": [
+    2.8115288749155254,
+    2.7642473778435206
+  ],
+  "ratio_to_digital": [
+    1.369382582075749,
+    1.3685519784596396
+  ],
+  "previous_best": {
+    "job": 159874,
+    "seconds": 1.9460589899972547,
+    "ratio_to_digital": [
+      1.4245125869291049,
+      1.4251576757634967
+    ],
+    "audit_path": "report/2026-10-31-llama-sout-performance/branch-adc-parallel-training-independent-audit/G3_BRANCH_ADC_PARALLEL_TRAINING_RESULTS.json",
+    "cached_parallel_enabled": true,
+    "final_ADC_enabled": true,
+    "final_ADC_variant": 8,
+    "math_library_sha256": "2df82cf976151f3dbe15dff11f56b509aa93d562fe195bef27f27f3499eb7d18",
+    "goal_active": true,
+    "production_changed": false,
+    "selection": "ADC8 selected from reduction against both same-job currentADC4 brackets; ADC enabled in both arms. Historical cross-job minima are not the causal comparison.",
+    "full_budget_convergence_verified": false,
+    "native_RNG_cross_process_bitwise_guarantee": false
+  },
+  "isolated_best": {
+    "job": 160123,
+    "seconds": 1.8597334729856811,
+    "ratio_to_digital": [
+      1.369382582075749,
+      1.3685519784596396
+    ],
+    "audit_path": "report/2026-10-31-llama-sout-performance/owner-partition-training-independent-audit/G3_OWNER_PARTITION_TRAINING_RESULTS.json",
+    "cached_parallel_enabled": true,
+    "final_ADC_enabled": true,
+    "final_ADC_variant": 8,
+    "owner_partition_parts": 4,
+    "math_library_sha256": "2a934e6fea44f87f64a265837f599507e45ca8dc4d329ff3065e50651d5bd235",
+    "qualified_CUDA_library_sha256": "c34643f84aaaedf80e2053227f8df419e43b52c7ba536d423c7db27bfd91a616",
+    "native_host_library_sha256": "2f009c47ea728ce49c17a7b8b0cefcb4b2a5bd2cd9f8f88380f64b6c394a7d9a",
+    "goal_active": true,
+    "production_changed": false,
+    "selection": "EP4 selected only against both same-job current ADC8 brackets; all per-read plan allocation/free/synchronization costs included.",
+    "full_budget_convergence_verified": false,
+    "native_RNG_cross_process_bitwise_guarantee": false
+  },
+  "production_changed": false,
+  "goal_active": true,
+  "goal_complete": false,
+  "full_budget_convergence_verified": false,
+  "native_RNG_cross_process_bitwise_guarantee": false,
+  "candidate_peak_allocated_GiB": 122.88901853561401,
+  "candidate_resume": {
+    "step": 4,
+    "save_seconds": 2.2996678879717365,
+    "resume_seconds": 9.92263461399125,
+    "exact_physical_restore": true,
+    "exact_io_restore": true,
+    "native_rng_bitwise_guarantee": false
+  },
+  "limits": [
+    "One matched job/six prespecified primary samples27-32; profile33 excluded. No full688 or multiseed convergence claim.",
+    "Deterministic20-gradient within-process equality is separate from cross-process native RNG trajectory claims.",
+    "All per-read plan creation/run/synchronization/destruction costs included; prior component timings excluded creation/destruction and are not whole-step evidence."
+  ],
+  "next": "Use the actual current full-step profile to select the next semantic-preserving bottleneck. Preserve negative results and avoid unchanged GPU qualification replays."
+}

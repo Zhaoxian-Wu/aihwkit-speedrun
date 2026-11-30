@@ -1,0 +1,4 @@
+interface:
+  display_name: "AIHWKit Runtime Performance"
+  short_description: "Profile and validate native AIHWKit changes"
+  default_prompt: "Use $runtime-performance to validate an AIHWKit optimization."

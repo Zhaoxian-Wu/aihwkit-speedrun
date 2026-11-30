@@ -1,0 +1,82 @@
+{
+  "updated_utc": "2026-11-16T04:49:22.074543+00:00",
+  "job": 159874,
+  "phase": "terminal_audited",
+  "independent_audit_sha256": "725a0c25b6e4346f704f45348f5e66be0adeffd7fef1ba9a286eda064b4de10c",
+  "whole_step_measurement_verified": true,
+  "stable_gain_against_both_ADC4_brackets": true,
+  "retain_ADC8_in_isolated_best": true,
+  "candidate_complete_update_seconds": 1.9460589899972547,
+  "ADC4_seconds": [
+    1.9533000814844854,
+    1.9561365139961708
+  ],
+  "digital_seconds": [
+    1.3661227060074452,
+    1.365504338988103
+  ],
+  "reduction_percent_vs_ADC4_brackets": [
+    0.37071065300563477,
+    0.5151748830826142
+  ],
+  "ratio_to_digital": [
+    1.4245125869291049,
+    1.4251576757634967
+  ],
+  "previous_best": {
+    "job": 159067,
+    "seconds": 1.957950585987419,
+    "ratio_to_digital": [
+      1.4328300428424772,
+      1.4326547646181742
+    ],
+    "audit_path": "report/2026-10-31-llama-sout-performance/wide-adc-parallel-training-independent-audit/G3_WIDE_ADC_PARALLEL_TRAINING_RESULTS.json",
+    "cached_parallel_enabled": true,
+    "final_ADC_enabled": true,
+    "final_ADC_variant": 4,
+    "math_library_sha256": "61b25718e05d2823b9648a5cd49c71c73647a36ac8132b3126bba99e2c138bfd",
+    "goal_active": true,
+    "production_changed": false,
+    "selection": "New isolated recipe accepted for measured reduction against both same-job ADC-OFF brackets, not selected from cross-job minima.",
+    "full_budget_convergence_verified": false,
+    "native_RNG_cross_process_bitwise_guarantee": false
+  },
+  "isolated_best": {
+    "job": 159874,
+    "seconds": 1.9460589899972547,
+    "ratio_to_digital": [
+      1.4245125869291049,
+      1.4251576757634967
+    ],
+    "audit_path": "report/2026-10-31-llama-sout-performance/branch-adc-parallel-training-independent-audit/G3_BRANCH_ADC_PARALLEL_TRAINING_RESULTS.json",
+    "cached_parallel_enabled": true,
+    "final_ADC_enabled": true,
+    "final_ADC_variant": 8,
+    "math_library_sha256": "2df82cf976151f3dbe15dff11f56b509aa93d562fe195bef27f27f3499eb7d18",
+    "goal_active": true,
+    "production_changed": false,
+    "selection": "ADC8 selected from reduction against both same-job currentADC4 brackets; ADC enabled in both arms. Historical cross-job minima are not the causal comparison.",
+    "full_budget_convergence_verified": false,
+    "native_RNG_cross_process_bitwise_guarantee": false
+  },
+  "production_changed": false,
+  "goal_active": true,
+  "goal_complete": false,
+  "full_budget_convergence_verified": false,
+  "native_RNG_cross_process_bitwise_guarantee": false,
+  "candidate_peak_allocated_GiB": 122.88901853561401,
+  "candidate_resume": {
+    "step": 4,
+    "save_seconds": 7.358691418019589,
+    "resume_seconds": 11.5747442979482,
+    "exact_physical_restore": true,
+    "exact_io_restore": true,
+    "native_rng_bitwise_guarantee": false
+  },
+  "limits": [
+    "One matched job/six prespecified primary samples27-32. Profile33 excluded. No full688 or multi-seed convergence claim.",
+    "Different process lifetimes do not guarantee bitwise nativeRNG trajectories; deterministic20-gradient within-process test is separate.",
+    "Historical component durations and cross-job minima do not estimate this whole-step causal effect."
+  ],
+  "next": "Review fixed-owner variant9 static40-register/no-spill and32.2M CPU checks; require full original component fixtures/complete namedRNG/all14counter equality and matched ADC8 baseline before native/model/full-step expansion."
+}

@@ -1,0 +1,16 @@
+{
+  "analog": {
+    "samples": 10,
+    "median_seconds": 9.096162292989902,
+    "min_seconds": 8.983700614015106,
+    "max_seconds": 9.393691917997785,
+    "median_data_host_seconds": 0.038794993044575676
+  },
+  "digital": {
+    "samples": 10,
+    "median_seconds": 1.359275267488556,
+    "min_seconds": 1.3590956240077503,
+    "max_seconds": 1.3599563210154884,
+    "median_data_host_seconds": 1.077058364491677
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "resumed_from": 15,
+  "final_step": 16,
+  "physical_tiles": 417,
+  "changed": 417,
+  "stages": [
+    {
+      "stage": "evaluation",
+      "step": 16,
+      "seconds": 1.1792517869616859
+    },
+    {
+      "stage": "checkpoint_payload",
+      "step": 16,
+      "seconds": 0.41347559000132605
+    },
+    {
+      "stage": "checkpoint_write",
+      "step": 16,
+      "seconds": 0.7536650769761764,
+      "file": "ckpt.pt",
+      "bytes": 415640841
+    },
+    {
+      "stage": "checkpoint_payload",
+      "step": 16,
+      "seconds": 0.17933806200744584
+    },
+    {
+      "stage": "checkpoint_write",
+      "step": 16,
+      "seconds": 0.7214995679678395,
+      "file": "ckpt-best.pt",
+      "bytes": 415672429
+    }
+  ]
+}

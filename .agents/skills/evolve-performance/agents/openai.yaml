@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evolve Performance"
+  short_description: "Run one measured optimization iteration"
+  default_prompt: "Use $evolve-performance for a bounded benchmark-backed experiment."

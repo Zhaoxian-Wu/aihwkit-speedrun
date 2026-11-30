@@ -1,0 +1,88 @@
+{
+  "matching_slices": 159,
+  "matched_data": true,
+  "batch_size": 16,
+  "tile": 512,
+  "arms": {
+    "unpartitioned": {
+      "native_sha256": "2afa547b7fe702e43a173daf857f116164f532b1cd82952fa661b5d75ab52e4f",
+      "initial_model_sha256": "6ab06706c23ef505d3c932d6381c3613284bdc490860f563a4c4432d0ec4c8e7",
+      "stable_step_ms": [
+        8046.01,
+        8049.64,
+        8044.75,
+        8053.23,
+        8066.28,
+        8065.97
+      ],
+      "stable_indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "all_step_ms": {
+        "0": 9584.82,
+        "1": 8087.19,
+        "2": 8046.01,
+        "3": 8049.64,
+        "4": 8044.75,
+        "5": 8053.23,
+        "6": 8066.28,
+        "7": 8065.97
+      },
+      "stable_peak_allocated_bytes": 13107269632,
+      "stable_peak_reserved_bytes": 15894315008,
+      "peak_board_mib": 20283,
+      "whole_run_seconds": 111.25786273897393,
+      "audit": {
+        "tiles": 25,
+        "changed": 25,
+        "transfer_clock": 8
+      },
+      "median_step_ms": 8051.4349999999995
+    },
+    "batched": {
+      "native_sha256": "2afa547b7fe702e43a173daf857f116164f532b1cd82952fa661b5d75ab52e4f",
+      "initial_model_sha256": "3748675c3ff4f14eb2df9cc04f0e39efc806cc55f436eabf51102cb4da129666",
+      "stable_step_ms": [
+        7826.89,
+        7383.26,
+        7228.87,
+        7182.19,
+        7049.29,
+        7174.17
+      ],
+      "stable_indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "all_step_ms": {
+        "0": 8698.21,
+        "1": 7387.27,
+        "2": 7826.89,
+        "3": 7383.26,
+        "4": 7228.87,
+        "5": 7182.19,
+        "6": 7049.29,
+        "7": 7174.17
+      },
+      "stable_peak_allocated_bytes": 12969495040,
+      "stable_peak_reserved_bytes": 17402167296,
+      "peak_board_mib": 20225,
+      "whole_run_seconds": 107.39401359896874,
+      "audit": {
+        "tiles": 159,
+        "changed": 159,
+        "transfer_clock": 8
+      },
+      "median_step_ms": 7205.53
+    }
+  }
+}

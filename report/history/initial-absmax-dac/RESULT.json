@@ -1,0 +1,47 @@
+{
+  "completed_client_time": "2026-11-24T12:03:17.668588-05:00",
+  "repository": "/home/zw868/Desktop/aihwkit",
+  "branch": "perf/runtime",
+  "feature_commit": "096b193d7caba190745756bd1da3ab3370d12516",
+  "aihwkit_parent": "4a671868c19f0607664b4acf669135dbc89b9b88",
+  "new_feature_commits": 1,
+  "committed_paths": [
+    "benchmarks/runtime_performance/initial_absmax_dac/initial_nm_dac_fused.cu",
+    "benchmarks/runtime_performance/initial_absmax_dac/initial_nm_dac_reference.cpp",
+    "benchmarks/runtime_performance/initial_absmax_dac/initial_nm_dac_probe.py",
+    "benchmarks/runtime_performance/initial_absmax_dac/initial_nm_dac_timing.py",
+    "benchmarks/runtime_performance/initial_absmax_dac/include/native_cub_namespace.h",
+    "benchmarks/runtime_performance/initial_absmax_dac/include/native_maxabs_op.h",
+    "benchmarks/runtime_performance/initial_absmax_dac/include/native_input_dac_macros.h",
+    "benchmarks/runtime_performance/initial_absmax_dac/include/sout_prepared_head.h",
+    "benchmarks/runtime_performance/.gitignore",
+    "benchmarks/runtime_performance/initial_absmax_dac/README.md"
+  ],
+  "local_only_paths": [
+    ".agents/skills/runtime-performance/SKILL.md",
+    ".agents/skills/runtime-performance/agents/openai.yaml",
+    ".agents/skills/runtime-performance/references/analog-training.md",
+    "benchmarks/PERFORMANCE.md",
+    "benchmarks/runtime_performance/MIGRATION.json",
+    "benchmarks/runtime_performance/evidence/PERF-001.json",
+    "benchmarks/runtime_performance/evidence/LEGACY_SOUT_BASELINE.json"
+  ],
+  "current_branch_restored": "fix/output-bound-gradient-mask",
+  "staged_patch_bytes_preserved": true,
+  "unstaged_patch_bytes_preserved": true,
+  "user_files_and_native_extension_sha_preserved": true,
+  "skill_discovery_target": "/home/zw868/Desktop/aihwkit/.agents/skills/runtime-performance",
+  "bindings_tests": {
+    "passed": 39,
+    "real_cuda_cases_passed": 21,
+    "other_skipped": 3
+  },
+  "original_10_shape_timing_cpu_reaudit_passed": true,
+  "component_speed_range_percent": [
+    9.57,
+    38.83
+  ],
+  "native_caller_or_whole_step_qualified": false,
+  "remote_pushed": false,
+  "original_training_commits_preserved": true
+}

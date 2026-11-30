@@ -1,0 +1,1099 @@
+{
+  "perf_id": "PERF-001",
+  "feature": "Standalone initial AbsMax plus deterministic vector4 input DAC",
+  "status": "component-qualified; native/training integration pending",
+  "source_import_byte_exact": true,
+  "source_provenance": {
+    "studies/sout_performance/initial_nm_dac_fused.cu": {
+      "workspace_source": "code/scalable-analog-training-llama-fineweb/studies/sout_performance/initial_nm_dac_fused.cu",
+      "qualified_source": "outputs/2026-10-31-llama-sout-performance/adapter-initial-nm-dac-timing-g3-v1/initial_nm_dac_fused.cu",
+      "sha256": "07dd28e216250448b28f1fba0b188bbf2689e3b7e35f765bc4d67c01aa61dd09"
+    },
+    "studies/sout_performance/initial_nm_dac_reference.cpp": {
+      "workspace_source": "code/scalable-analog-training-llama-fineweb/studies/sout_performance/initial_nm_dac_reference.cpp",
+      "qualified_source": "outputs/2026-10-31-llama-sout-performance/adapter-initial-nm-dac-timing-g3-v1/initial_nm_dac_reference.cpp",
+      "sha256": "0ecc58d691651ee2739e376bbc35fb5f8c370d97982cdcc44b643e654854e240"
+    },
+    "studies/sout_performance/initial_nm_dac_probe.py": {
+      "workspace_source": "code/scalable-analog-training-llama-fineweb/studies/sout_performance/initial_nm_dac_probe.py",
+      "qualified_source": "outputs/2026-10-31-llama-sout-performance/adapter-initial-nm-dac-timing-g3-v1/numeric_probe.py",
+      "sha256": "19c3f4261d66450031a7d62ab79495e06c11756eefeb14e7457a679f8c8c4bd9"
+    },
+    "studies/sout_performance/initial_nm_dac_timing.py": {
+      "workspace_source": "code/scalable-analog-training-llama-fineweb/studies/sout_performance/initial_nm_dac_timing.py",
+      "qualified_source": "outputs/2026-10-31-llama-sout-performance/adapter-initial-nm-dac-timing-g3-v1/timing.py",
+      "sha256": "e6159d0996a4ab408ca69564fde38fb7823f014ce4c207bed231f4addb2d02d6"
+    },
+    "studies/sout_performance/include/native_cub_namespace.h": {
+      "qualified_source": "outputs/2026-10-31-llama-sout-performance/candidate-initial-nm-dac-fused-v1/native_cub_namespace.h",
+      "sha256": "a05b3121d458c0aaedaaca82ce54aa37247178c52b15428c641ddb52d5a875ec"
+    },
+    "studies/sout_performance/include/native_maxabs_op.h": {
+      "qualified_source": "outputs/2026-10-31-llama-sout-performance/candidate-initial-nm-dac-fused-v1/native_maxabs_op.h",
+      "sha256": "c70b5bce4591a1fe5100f062c964a2132aa8b70fa0408ad40a51efd769f0f7cd"
+    },
+    "studies/sout_performance/include/native_input_dac_macros.h": {
+      "qualified_source": "outputs/2026-10-31-llama-sout-performance/candidate-initial-nm-dac-fused-v1/native_input_dac_macros.h",
+      "sha256": "d3299980f71b49cbc1d14a3d63b3c44adb74225983d4b9544ccf22fbbf14748d"
+    },
+    "studies/sout_performance/include/sout_prepared_head.h": {
+      "qualified_source": "outputs/2026-10-31-llama-sout-performance/candidate-initial-nm-dac-reference-v1/sout_prepared_head.h",
+      "sha256": "9ca10a4ba35a225ff2ee39103076508ca5230ad2731b763def0b8b7c2853069c"
+    }
+  },
+  "original_reference_native_sha256": "1a00f12e0f68cca6a659a0d6e70e80316d95e74e6819798f22d2ad9583ce3475",
+  "fused_library_sha256": "e9c627e8de5ca7651fb44b5f123f9aed8e3c80e6f085e20198aab087d7382b60",
+  "reference_helper_library_sha256": "8f9fdecc7350af2e6cac973e2e688968b2e66a6a1dd9f6c2ad94c121048e014e",
+  "numeric_qualification": {
+    "job": 178997,
+    "cases": 64,
+    "input_elements": 1068592,
+    "all_output_scales_flags_input_bits_exact": true,
+    "Torch_RNG_unchanged": true,
+    "audit_sha256": "eb1985adb388164c7600714928df86cdc0d50cc3523e724e2220015df4fa6555"
+  },
+  "timing_qualification": {
+    "job": 179034,
+    "manifest_sha256": "64b8c39c8e6640a8be6afd52fa1621ca35ad9a5484cb053c384121c7ab834224",
+    "audit_workspace_path": "report/2026-10-31-llama-sout-performance/initial-nm-dac-timing-independent-audit/G3_INITIAL_NM_DAC_TIMING_RESULTS.json",
+    "audit_sha256": "5a0edf658c71f74c3b37b1e9b88f6318df9c248d032ada665614acae79e02a40",
+    "results_workspace_path": "outputs/2026-10-31-llama-sout-performance/g3-initial-nm-dac-timing/179034/results.json",
+    "results_sha256": "0c2ea152cb552880265fabb315374678eee6d36ad44359c2a993219746853a52",
+    "retained_pairs_per_shape": 6,
+    "calls_per_block": 8,
+    "successful_calls_per_arm_per_shape": 51,
+    "shapes": [
+      {
+        "batch": 81920,
+        "cleanup_seconds": 0.0008280759211629629,
+        "fused_ms": 0.12465400248765945,
+        "fused_over_reference_ratio": 0.9043383631597985,
+        "fused_wall_ms": 0.12880693248007447,
+        "matrix": "body",
+        "name": "llama-tiny-train-body",
+        "reference_ms": 0.13784000277519226,
+        "reference_wall_ms": 0.14078131061978638,
+        "role": "train",
+        "scale": "llama-tiny",
+        "setup_seconds": 0.46699385391548276,
+        "width": 128
+      },
+      {
+        "batch": 81920,
+        "cleanup_seconds": 0.0010211928747594357,
+        "fused_ms": 0.1878179982304573,
+        "fused_over_reference_ratio": 0.7265517945423703,
+        "fused_wall_ms": 0.19215262727811933,
+        "matrix": "MLP",
+        "name": "llama-tiny-train-MLP",
+        "reference_ms": 0.25850600004196167,
+        "reference_wall_ms": 0.26192145014647394,
+        "role": "train",
+        "scale": "llama-tiny",
+        "setup_seconds": 0.4329439818393439,
+        "width": 512
+      },
+      {
+        "batch": 49152,
+        "cleanup_seconds": 0.0008173298556357622,
+        "fused_ms": 0.14237799495458603,
+        "fused_over_reference_ratio": 0.7288950885305214,
+        "fused_wall_ms": 0.14618788554798812,
+        "matrix": "body",
+        "name": "llama-153m-train-body",
+        "reference_ms": 0.19533400237560272,
+        "reference_wall_ms": 0.19907037494704127,
+        "role": "train",
+        "scale": "llama-153m",
+        "setup_seconds": 0.33281509205698967,
+        "width": 640
+      },
+      {
+        "batch": 49152,
+        "cleanup_seconds": 0.0011563231237232685,
+        "fused_ms": 0.27152200043201447,
+        "fused_over_reference_ratio": 0.6653189674986897,
+        "fused_wall_ms": 0.2758322370937094,
+        "matrix": "MLP",
+        "name": "llama-153m-train-MLP",
+        "reference_ms": 0.40810801088809967,
+        "reference_wall_ms": 0.41152111953124404,
+        "role": "train",
+        "scale": "llama-153m",
+        "setup_seconds": 1.2916677698958665,
+        "width": 2560
+      },
+      {
+        "batch": 40960,
+        "cleanup_seconds": 0.0007533279713243246,
+        "fused_ms": 0.11989200115203857,
+        "fused_over_reference_ratio": 0.7243704322081221,
+        "fused_wall_ms": 0.12384049477986991,
+        "matrix": "body",
+        "name": "llama-153m-eval-body",
+        "reference_ms": 0.16551200300455093,
+        "reference_wall_ms": 0.16860850155353546,
+        "role": "eval",
+        "scale": "llama-153m",
+        "setup_seconds": 0.28158305981196463,
+        "width": 640
+      },
+      {
+        "batch": 40960,
+        "cleanup_seconds": 0.0011204029433429241,
+        "fused_ms": 0.2269979938864708,
+        "fused_over_reference_ratio": 0.6587977848142597,
+        "fused_wall_ms": 0.2312617580173537,
+        "matrix": "MLP",
+        "name": "llama-153m-eval-MLP",
+        "reference_ms": 0.3445639908313751,
+        "reference_wall_ms": 0.3467639908194542,
+        "role": "eval",
+        "scale": "llama-153m",
+        "setup_seconds": 1.0707244740333408,
+        "width": 2560
+      },
+      {
+        "batch": 16384,
+        "cleanup_seconds": 0.010704577900469303,
+        "fused_ms": 0.07335200160741806,
+        "fused_over_reference_ratio": 0.6641556159737121,
+        "fused_wall_ms": 0.07709993224125355,
+        "matrix": "body",
+        "name": "llama-710m-train-body",
+        "reference_ms": 0.11044399812817574,
+        "reference_wall_ms": 0.11318657197989523,
+        "role": "train",
+        "scale": "llama-710m",
+        "setup_seconds": 0.26131965103559196,
+        "width": 1536
+      },
+      {
+        "batch": 16384,
+        "cleanup_seconds": 0.0010703681036829948,
+        "fused_ms": 0.17617600411176682,
+        "fused_over_reference_ratio": 0.6116797590318436,
+        "fused_wall_ms": 0.18015586829278618,
+        "matrix": "MLP",
+        "name": "llama-710m-train-MLP",
+        "reference_ms": 0.2880199998617172,
+        "reference_wall_ms": 0.2903821732616052,
+        "role": "train",
+        "scale": "llama-710m",
+        "setup_seconds": 1.0479533888865262,
+        "width": 6144
+      },
+      {
+        "batch": 40960,
+        "cleanup_seconds": 0.003399898996576667,
+        "fused_ms": 0.17255399376153946,
+        "fused_over_reference_ratio": 0.6937625043431666,
+        "fused_wall_ms": 0.17655214469414204,
+        "matrix": "body",
+        "name": "llama-710m-eval-body",
+        "reference_ms": 0.24872199445962906,
+        "reference_wall_ms": 0.2526748721720651,
+        "role": "eval",
+        "scale": "llama-710m",
+        "setup_seconds": 0.6444964969996363,
+        "width": 1536
+      },
+      {
+        "batch": 40960,
+        "cleanup_seconds": 0.0023961919359862804,
+        "fused_ms": 0.42477400600910187,
+        "fused_over_reference_ratio": 0.6202511118178284,
+        "fused_wall_ms": 0.42865288560278714,
+        "matrix": "MLP",
+        "name": "llama-710m-eval-MLP",
+        "reference_ms": 0.6848419904708862,
+        "reference_wall_ms": 0.6876876286696643,
+        "role": "eval",
+        "scale": "llama-710m",
+        "setup_seconds": 2.584220621967688,
+        "width": 6144
+      }
+    ],
+    "raw_timing_blocks": {
+      "llama-tiny-train-body": [
+        {
+          "CUDA_event_ms": 1.0883840322494507,
+          "calls": 8,
+          "mode": 0,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.0011339630000293255
+        },
+        {
+          "CUDA_event_ms": 0.9695039987564087,
+          "calls": 8,
+          "mode": 1,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.0009859891142696142
+        },
+        {
+          "CUDA_event_ms": 1.0096640586853027,
+          "calls": 8,
+          "mode": 1,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.0010606138966977596
+        },
+        {
+          "CUDA_event_ms": 1.1028159856796265,
+          "calls": 8,
+          "mode": 0,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.0011183680035173893
+        },
+        {
+          "CUDA_event_ms": 1.1245759725570679,
+          "calls": 8,
+          "mode": 0,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.0011714831925928593
+        },
+        {
+          "CUDA_event_ms": 0.9780480265617371,
+          "calls": 8,
+          "mode": 1,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.0009945910423994064
+        },
+        {
+          "CUDA_event_ms": 1.0225600004196167,
+          "calls": 8,
+          "mode": 1,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.0010760570876300335
+        },
+        {
+          "CUDA_event_ms": 1.1026240587234497,
+          "calls": 8,
+          "mode": 0,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.0011185379698872566
+        },
+        {
+          "CUDA_event_ms": 1.128864049911499,
+          "calls": 8,
+          "mode": 0,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.0011757980100810528
+        },
+        {
+          "CUDA_event_ms": 0.9847999811172485,
+          "calls": 8,
+          "mode": 1,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.0010002970229834318
+        },
+        {
+          "CUDA_event_ms": 1.0136640071868896,
+          "calls": 8,
+          "mode": 1,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.0010668770410120487
+        },
+        {
+          "CUDA_event_ms": 1.1005120277404785,
+          "calls": 8,
+          "mode": 0,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.0011152541264891624
+        }
+      ],
+      "llama-tiny-train-MLP": [
+        {
+          "CUDA_event_ms": 2.048736095428467,
+          "calls": 8,
+          "mode": 0,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.002104229060932994
+        },
+        {
+          "CUDA_event_ms": 1.4770879745483398,
+          "calls": 8,
+          "mode": 1,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.001493845134973526
+        },
+        {
+          "CUDA_event_ms": 1.532256007194519,
+          "calls": 8,
+          "mode": 1,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.0015823689755052328
+        },
+        {
+          "CUDA_event_ms": 2.0594561100006104,
+          "calls": 8,
+          "mode": 0,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.0020747999660670757
+        },
+        {
+          "CUDA_event_ms": 2.111840009689331,
+          "calls": 8,
+          "mode": 0,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.002160755917429924
+        },
+        {
+          "CUDA_event_ms": 1.4825279712677002,
+          "calls": 8,
+          "mode": 1,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.0014983878936618567
+        },
+        {
+          "CUDA_event_ms": 1.5234880447387695,
+          "calls": 8,
+          "mode": 1,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.0015774690546095371
+        },
+        {
+          "CUDA_event_ms": 2.067392110824585,
+          "calls": 8,
+          "mode": 0,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.0020820689387619495
+        },
+        {
+          "CUDA_event_ms": 2.1053760051727295,
+          "calls": 8,
+          "mode": 0,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.002157520968466997
+        },
+        {
+          "CUDA_event_ms": 1.4832639694213867,
+          "calls": 8,
+          "mode": 1,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.001498592086136341
+        },
+        {
+          "CUDA_event_ms": 1.5218240022659302,
+          "calls": 8,
+          "mode": 1,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.0015758499503135681
+        },
+        {
+          "CUDA_event_ms": 2.0687038898468018,
+          "calls": 8,
+          "mode": 0,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.0020865141414105892
+        }
+      ],
+      "llama-153m-train-body": [
+        {
+          "CUDA_event_ms": 1.5480320453643799,
+          "calls": 8,
+          "mode": 0,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.001606228994205594
+        },
+        {
+          "CUDA_event_ms": 1.1124160289764404,
+          "calls": 8,
+          "mode": 1,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.0011278840247541666
+        },
+        {
+          "CUDA_event_ms": 1.1580159664154053,
+          "calls": 8,
+          "mode": 1,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.0012043560855090618
+        },
+        {
+          "CUDA_event_ms": 1.562656044960022,
+          "calls": 8,
+          "mode": 0,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.001577533083036542
+        },
+        {
+          "CUDA_event_ms": 1.6062719821929932,
+          "calls": 8,
+          "mode": 0,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.0016562689561396837
+        },
+        {
+          "CUDA_event_ms": 1.1200319528579712,
+          "calls": 8,
+          "mode": 1,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.001134650083258748
+        },
+        {
+          "CUDA_event_ms": 1.1649600267410278,
+          "calls": 8,
+          "mode": 1,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.0012199350167065859
+        },
+        {
+          "CUDA_event_ms": 1.5626879930496216,
+          "calls": 8,
+          "mode": 0,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.0015788970049470663
+        },
+        {
+          "CUDA_event_ms": 1.6055359840393066,
+          "calls": 8,
+          "mode": 0,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.0016540070064365864
+        },
+        {
+          "CUDA_event_ms": 1.1193920373916626,
+          "calls": 8,
+          "mode": 1,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.0011343229562044144
+        },
+        {
+          "CUDA_event_ms": 1.1674879789352417,
+          "calls": 8,
+          "mode": 1,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.0012154828291386366
+        },
+        {
+          "CUDA_event_ms": 1.561951994895935,
+          "calls": 8,
+          "mode": 0,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.0015769519377499819
+        }
+      ],
+      "llama-153m-train-MLP": [
+        {
+          "CUDA_event_ms": 3.244800090789795,
+          "calls": 8,
+          "mode": 0,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.003303673816844821
+        },
+        {
+          "CUDA_event_ms": 2.140928030014038,
+          "calls": 8,
+          "mode": 1,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.0021563968621194363
+        },
+        {
+          "CUDA_event_ms": 2.199712038040161,
+          "calls": 8,
+          "mode": 1,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.002253202022984624
+        },
+        {
+          "CUDA_event_ms": 3.259104013442993,
+          "calls": 8,
+          "mode": 0,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.0032750670798122883
+        },
+        {
+          "CUDA_event_ms": 3.302016019821167,
+          "calls": 8,
+          "mode": 0,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.0033496131654828787
+        },
+        {
+          "CUDA_event_ms": 2.1427199840545654,
+          "calls": 8,
+          "mode": 1,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.002157391980290413
+        },
+        {
+          "CUDA_event_ms": 2.192415952682495,
+          "calls": 8,
+          "mode": 1,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.002246307907626033
+        },
+        {
+          "CUDA_event_ms": 3.265536069869995,
+          "calls": 8,
+          "mode": 0,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.0032806640956550837
+        },
+        {
+          "CUDA_event_ms": 3.29801607131958,
+          "calls": 8,
+          "mode": 0,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.003349261125549674
+        },
+        {
+          "CUDA_event_ms": 2.1519360542297363,
+          "calls": 8,
+          "mode": 1,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.0021670078858733177
+        },
+        {
+          "CUDA_event_ms": 2.2216320037841797,
+          "calls": 8,
+          "mode": 1,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.0022964910604059696
+        },
+        {
+          "CUDA_event_ms": 3.2641921043395996,
+          "calls": 8,
+          "mode": 0,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.0032803418580442667
+        }
+      ],
+      "llama-153m-eval-body": [
+        {
+          "CUDA_event_ms": 1.3084160089492798,
+          "calls": 8,
+          "mode": 0,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.0013572340831160545
+        },
+        {
+          "CUDA_event_ms": 0.932640016078949,
+          "calls": 8,
+          "mode": 1,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.0009475559927523136
+        },
+        {
+          "CUDA_event_ms": 0.9813439846038818,
+          "calls": 8,
+          "mode": 1,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.0010285209864377975
+        },
+        {
+          "CUDA_event_ms": 1.3212800025939941,
+          "calls": 8,
+          "mode": 0,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.0013367231003940105
+        },
+        {
+          "CUDA_event_ms": 1.3750079870224,
+          "calls": 8,
+          "mode": 0,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.0014260918833315372
+        },
+        {
+          "CUDA_event_ms": 0.936896026134491,
+          "calls": 8,
+          "mode": 1,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.0009532389231026173
+        },
+        {
+          "CUDA_event_ms": 0.9802560210227966,
+          "calls": 8,
+          "mode": 1,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.0010282089933753014
+        },
+        {
+          "CUDA_event_ms": 1.3222399950027466,
+          "calls": 8,
+          "mode": 0,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.0013375270646065474
+        },
+        {
+          "CUDA_event_ms": 1.3603839874267578,
+          "calls": 8,
+          "mode": 0,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.0014063920825719833
+        },
+        {
+          "CUDA_event_ms": 0.9380159974098206,
+          "calls": 8,
+          "mode": 1,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.0009525378700345755
+        },
+        {
+          "CUDA_event_ms": 0.9875519871711731,
+          "calls": 8,
+          "mode": 1,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.0010528701823204756
+        },
+        {
+          "CUDA_event_ms": 1.3259520530700684,
+          "calls": 8,
+          "mode": 0,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.0013405019417405128
+        }
+      ],
+      "llama-153m-eval-MLP": [
+        {
+          "CUDA_event_ms": 2.7299840450286865,
+          "calls": 8,
+          "mode": 0,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.002771395957097411
+        },
+        {
+          "CUDA_event_ms": 1.7861759662628174,
+          "calls": 8,
+          "mode": 1,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.0018004858866333961
+        },
+        {
+          "CUDA_event_ms": 1.835487961769104,
+          "calls": 8,
+          "mode": 1,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.0018854769878089428
+        },
+        {
+          "CUDA_event_ms": 2.7449920177459717,
+          "calls": 8,
+          "mode": 0,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.0027609490789473057
+        },
+        {
+          "CUDA_event_ms": 2.795680046081543,
+          "calls": 8,
+          "mode": 0,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.0028468798846006393
+        },
+        {
+          "CUDA_event_ms": 1.7964799404144287,
+          "calls": 8,
+          "mode": 1,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.0018147111404687166
+        },
+        {
+          "CUDA_event_ms": 1.8411519527435303,
+          "calls": 8,
+          "mode": 1,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.0018956719432026148
+        },
+        {
+          "CUDA_event_ms": 2.751487970352173,
+          "calls": 8,
+          "mode": 0,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.002767189173027873
+        },
+        {
+          "CUDA_event_ms": 2.786207914352417,
+          "calls": 8,
+          "mode": 0,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.002836956176906824
+        },
+        {
+          "CUDA_event_ms": 1.7942719459533691,
+          "calls": 8,
+          "mode": 1,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.0018098708242177963
+        },
+        {
+          "CUDA_event_ms": 1.8473279476165771,
+          "calls": 8,
+          "mode": 1,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.0019058960024267435
+        },
+        {
+          "CUDA_event_ms": 2.761535882949829,
+          "calls": 8,
+          "mode": 0,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.002776827896013856
+        }
+      ],
+      "llama-710m-train-body": [
+        {
+          "CUDA_event_ms": 0.8695359826087952,
+          "calls": 8,
+          "mode": 0,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.0009102800395339727
+        },
+        {
+          "CUDA_event_ms": 0.5621439814567566,
+          "calls": 8,
+          "mode": 1,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.0005772351287305355
+        },
+        {
+          "CUDA_event_ms": 0.6077119708061218,
+          "calls": 8,
+          "mode": 1,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.0006557430606335402
+        },
+        {
+          "CUDA_event_ms": 0.8824639916419983,
+          "calls": 8,
+          "mode": 0,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.0008978510741144419
+        },
+        {
+          "CUDA_event_ms": 0.917248010635376,
+          "calls": 8,
+          "mode": 0,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.0009691109880805016
+        },
+        {
+          "CUDA_event_ms": 0.5666239857673645,
+          "calls": 8,
+          "mode": 1,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.0005820388905704021
+        },
+        {
+          "CUDA_event_ms": 0.6044480204582214,
+          "calls": 8,
+          "mode": 1,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.0006549020763486624
+        },
+        {
+          "CUDA_event_ms": 0.8846399784088135,
+          "calls": 8,
+          "mode": 0,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.000900705112144351
+        },
+        {
+          "CUDA_event_ms": 0.9256319999694824,
+          "calls": 8,
+          "mode": 0,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.0009743890259414911
+        },
+        {
+          "CUDA_event_ms": 0.5691840052604675,
+          "calls": 8,
+          "mode": 1,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.0005836349446326494
+        },
+        {
+          "CUDA_event_ms": 0.6047999858856201,
+          "calls": 8,
+          "mode": 1,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.0006499639712274075
+        },
+        {
+          "CUDA_event_ms": 0.8759679794311523,
+          "calls": 8,
+          "mode": 0,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.000890662893652916
+        }
+      ],
+      "llama-710m-train-MLP": [
+        {
+          "CUDA_event_ms": 2.284832000732422,
+          "calls": 8,
+          "mode": 0,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.0023252638056874275
+        },
+        {
+          "CUDA_event_ms": 1.3850239515304565,
+          "calls": 8,
+          "mode": 1,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.001400162000209093
+        },
+        {
+          "CUDA_event_ms": 1.4305919408798218,
+          "calls": 8,
+          "mode": 1,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.0014786531683057547
+        },
+        {
+          "CUDA_event_ms": 2.298719882965088,
+          "calls": 8,
+          "mode": 0,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.0023133608046919107
+        },
+        {
+          "CUDA_event_ms": 2.3377280235290527,
+          "calls": 8,
+          "mode": 0,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.0023835920728743076
+        },
+        {
+          "CUDA_event_ms": 1.3899840116500854,
+          "calls": 8,
+          "mode": 1,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.0014059648383408785
+        },
+        {
+          "CUDA_event_ms": 1.4288320541381836,
+          "calls": 8,
+          "mode": 1,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.0014765290543437004
+        },
+        {
+          "CUDA_event_ms": 2.3025600910186768,
+          "calls": 8,
+          "mode": 0,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.0023186139296740294
+        },
+        {
+          "CUDA_event_ms": 2.339200019836426,
+          "calls": 8,
+          "mode": 0,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.002386895939707756
+        },
+        {
+          "CUDA_event_ms": 1.389631986618042,
+          "calls": 8,
+          "mode": 1,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.0014049080200493336
+        },
+        {
+          "CUDA_event_ms": 1.438815951347351,
+          "calls": 8,
+          "mode": 1,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.0014860450755804777
+        },
+        {
+          "CUDA_event_ms": 2.305759906768799,
+          "calls": 8,
+          "mode": 0,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.0023208509664982557
+        }
+      ],
+      "llama-710m-eval-body": [
+        {
+          "CUDA_event_ms": 1.9788479804992676,
+          "calls": 8,
+          "mode": 0,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.0020326939411461353
+        },
+        {
+          "CUDA_event_ms": 1.353119969367981,
+          "calls": 8,
+          "mode": 1,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.0013686418533325195
+        },
+        {
+          "CUDA_event_ms": 1.4072959423065186,
+          "calls": 8,
+          "mode": 1,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.0014557009562849998
+        },
+        {
+          "CUDA_event_ms": 1.9873919486999512,
+          "calls": 8,
+          "mode": 0,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.002003246918320656
+        },
+        {
+          "CUDA_event_ms": 2.0322558879852295,
+          "calls": 8,
+          "mode": 0,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.0020815471652895212
+        },
+        {
+          "CUDA_event_ms": 1.360159993171692,
+          "calls": 8,
+          "mode": 1,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.0013749138452112675
+        },
+        {
+          "CUDA_event_ms": 1.402143955230713,
+          "calls": 8,
+          "mode": 1,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.0014501949772238731
+        },
+        {
+          "CUDA_event_ms": 1.9901119470596313,
+          "calls": 8,
+          "mode": 0,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.0020054220221936703
+        },
+        {
+          "CUDA_event_ms": 2.0293760299682617,
+          "calls": 8,
+          "mode": 0,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.002076213015243411
+        },
+        {
+          "CUDA_event_ms": 1.3609919548034668,
+          "calls": 8,
+          "mode": 1,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.001375954132527113
+        },
+        {
+          "CUDA_event_ms": 1.3998719453811646,
+          "calls": 8,
+          "mode": 1,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.0014488801825791597
+        },
+        {
+          "CUDA_event_ms": 1.9894399642944336,
+          "calls": 8,
+          "mode": 0,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.002010104013606906
+        }
+      ],
+      "llama-710m-eval-MLP": [
+        {
+          "CUDA_event_ms": 5.461152076721191,
+          "calls": 8,
+          "mode": 0,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.005508417962118983
+        },
+        {
+          "CUDA_event_ms": 3.370687961578369,
+          "calls": 8,
+          "mode": 1,
+          "pair": 0,
+          "wall_seconds_including_event_sync": 0.003386142896488309
+        },
+        {
+          "CUDA_event_ms": 3.4241600036621094,
+          "calls": 8,
+          "mode": 1,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.003482345025986433
+        },
+        {
+          "CUDA_event_ms": 5.478847980499268,
+          "calls": 8,
+          "mode": 0,
+          "pair": 1,
+          "wall_seconds_including_event_sync": 0.005494584096595645
+        },
+        {
+          "CUDA_event_ms": 5.509791851043701,
+          "calls": 8,
+          "mode": 0,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.00555695709772408
+        },
+        {
+          "CUDA_event_ms": 3.3692800998687744,
+          "calls": 8,
+          "mode": 1,
+          "pair": 2,
+          "wall_seconds_including_event_sync": 0.003385944990441203
+        },
+        {
+          "CUDA_event_ms": 3.41811203956604,
+          "calls": 8,
+          "mode": 1,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.003464064095169306
+        },
+        {
+          "CUDA_event_ms": 5.478623867034912,
+          "calls": 8,
+          "mode": 0,
+          "pair": 3,
+          "wall_seconds_including_event_sync": 0.005494324956089258
+        },
+        {
+          "CUDA_event_ms": 5.526591777801514,
+          "calls": 8,
+          "mode": 0,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.005577747011557221
+        },
+        {
+          "CUDA_event_ms": 3.37827205657959,
+          "calls": 8,
+          "mode": 1,
+          "pair": 4,
+          "wall_seconds_including_event_sync": 0.0033943820744752884
+        },
+        {
+          "CUDA_event_ms": 3.420639991760254,
+          "calls": 8,
+          "mode": 1,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.0034709640312939882
+        },
+        {
+          "CUDA_event_ms": 5.47273588180542,
+          "calls": 8,
+          "mode": 0,
+          "pair": 5,
+          "wall_seconds_including_event_sync": 0.005487540969625115
+        }
+      ]
+    },
+    "peak_allocated_bytes": 3021253120,
+    "peak_reserved_bytes": 3021996032
+  },
+  "hardware": {
+    "GPU": "NVIDIA B300",
+    "SM": 103,
+    "SM_count": 148,
+    "CUDA": "12.9"
+  },
+  "boundaries": {
+    "reference": "Original native1a CUB+vector4 DAC with explicit CUDA memset/D2Dcopy reference; same one CAPI per arm",
+    "setup_cleanup": "Common allocations, offsets, scratch outside timing; setup/cleanup reported separately",
+    "native_caller_curand_allocation_qualified": false,
+    "native_caller_integration": false,
+    "whole_update_speed_verified": false,
+    "full_budget_convergence_verified": false,
+    "independent_full_output_array_reaudit": false,
+    "saved_windows_and_records_independently_audited": true
+  },
+  "source_baseline_is_external_frozen_artifacts_not_new_branch_parent": true
+}

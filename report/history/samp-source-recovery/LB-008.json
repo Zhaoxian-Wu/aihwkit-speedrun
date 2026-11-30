@@ -1,0 +1,20 @@
+{
+  "job": 149264,
+  "leaderboard_id": "LB-008",
+  "technique": "bm-loss-composition",
+  "source_files_verified": 3,
+  "files_added": 2,
+  "files_changed": 0,
+  "paths": [
+    "src/rpucuda/cuda/runtime_performance/techniques/bm-loss-composition.md",
+    "tools/runtime_performance/controls/receipt_exit_observer.py",
+    "tools/runtime_performance/controls/run_combined_bm_loss_gate.py"
+  ],
+  "passed": 39,
+  "actual_CUDA_passed": 21,
+  "skipped": 3,
+  "user_changes_preserved": true,
+  "native_extensions_unchanged": true,
+  "validation_scope": "source-byte recovery plus current-runtime CUDA smoke; no new candidate build or training claim",
+  "commit": "a5aafc7d1dbf633f515ed1f9f8316df95f41682e"
+}

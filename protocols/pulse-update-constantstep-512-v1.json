@@ -1,0 +1,11 @@
+{
+  "id": "pulse-update-constantstep-512-v1",
+  "benchmark": "benchmarks/pulse_update_rng/bench.py",
+  "scope": "CUDA tile.update operation",
+  "workload": "ConstantStep 512 x 512, batch 64, explicit stochastic pulses, no bias, LR 0.01, seed 0, one GPU",
+  "measurement": "Use 20 warmup updates and five 100-update CUDA-event trials per arm. Record each arm's mean milliseconds/update from a fresh process. Alternate arm order and use the same device, driver, software, clocks and loaded workload. Record these as the matched environment.",
+  "metric": {"unit": "ms/update", "direction": "lower"},
+  "min_pairs": 3,
+  "min_gain_percent": 1.0,
+  "required_checks": ["real_cuda", "pulse_weight_change", "rng_contract"]
+}

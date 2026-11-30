@@ -1,0 +1,22 @@
+{
+  "job": 162350,
+  "leaderboard_id": "LB-014",
+  "technique": "adc-trig-reuse",
+  "source_files_verified": 14,
+  "files_added": 3,
+  "files_changed": 1,
+  "paths": [
+    "src/rpucuda/cuda/runtime_performance/adc_math/gaussian_adc_trig_reuse.cu",
+    "src/rpucuda/cuda/runtime_performance/adc_math/gaussian_adc_trig_reuse.inc",
+    "src/rpucuda/cuda/runtime_performance/adc_owner_host/native_ephemeral.cpp",
+    "src/rpucuda/cuda/runtime_performance/techniques/adc-trig-reuse.md",
+    "tools/runtime_performance/controls/final_adc_trig_reuse_parts.py"
+  ],
+  "passed": 39,
+  "actual_CUDA_passed": 21,
+  "skipped": 3,
+  "user_changes_preserved": true,
+  "native_extensions_unchanged": true,
+  "validation_scope": "source-byte recovery plus current-runtime CUDA smoke; no new candidate build or training claim",
+  "commit": "88326b1f222d6083ee9fa414cb9333e470880ff1"
+}

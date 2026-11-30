@@ -1,0 +1,76 @@
+{
+  "repository_base_commit": "484391298dba27f71870be68c30f4d921544da27",
+  "historical_training_branch": "exp/owt-llama-fineweb-scaling",
+  "historical_training_base_commit": "028d94b",
+  "historical_frozen_source_manifest_sha256": "2eb9c89d393ac7d7835222ecc35704b0513a481646eebe70aef63593ccac3cfa",
+  "historical_results_not_feature_commits": true,
+  "complete_update_short_gate_not_full_budget_training": true,
+  "selected_results": [
+    {
+      "scale": "llama-17m",
+      "job": 169878,
+      "seconds_including_cleanup": 1.7009412878983174,
+      "ratio_to_digital": [
+        1.2394486030341225,
+        1.2438361870930839
+      ],
+      "evidence": "report/2026-10-31-llama-sout-performance/CURRENT_BEST_COMPLETE_UPDATE.json",
+      "evidence_sha256": "357768f4aa41c82028d10777082d1cee3fb989b0808c7f73cc6a61da120f3932"
+    },
+    {
+      "scale": "llama-27m",
+      "job": 170645,
+      "seconds_including_cleanup": 2.887403663244296,
+      "ratio_to_digital": [
+        1.2214650194515868,
+        1.2210202067260871
+      ],
+      "evidence": "report/2026-10-31-llama-sout-performance/CURRENT_BEST_LLAMA27M_COMPLETE_UPDATE.json",
+      "evidence_sha256": "c61e1650b250d57f9c4e595e11fe03754986d33df21e52c13dc407a1f43e22cd"
+    },
+    {
+      "scale": "llama-39m",
+      "job": 169814,
+      "seconds_including_cleanup": 3.9113745326881832,
+      "ratio_to_digital": [
+        1.2314796525183833,
+        1.232400930838553
+      ],
+      "evidence": "report/2026-10-31-llama-sout-performance/CURRENT_BEST_LLAMA39M_COMPLETE_UPDATE.json",
+      "evidence_sha256": "415b144744c0a17d93149a53c45fff7c9de48b60c78c5222af212ea2688e8502"
+    },
+    {
+      "scale": "llama-66m",
+      "job": 178123,
+      "seconds_including_cleanup": 6.366394896245435,
+      "ratio_to_digital": [
+        1.3631833341912292,
+        1.3629078100497394
+      ],
+      "evidence": "report/2026-10-31-llama-sout-performance/CURRENT_BEST_LLAMA66M_COMPLETE_UPDATE.json",
+      "evidence_sha256": "d1e521865ddf045ae1c33980a3d83577560b441cde3bef70d6bc9000c3fa8144"
+    },
+    {
+      "scale": "llama-104m",
+      "job": 178524,
+      "seconds_including_cleanup": 9.466069601790162,
+      "ratio_to_digital": [
+        1.38370124162678,
+        1.3837591524385557
+      ],
+      "evidence": "report/2026-10-31-llama-sout-performance/CURRENT_BEST_LLAMA104M_COMPLETE_UPDATE.json",
+      "evidence_sha256": "ef5bc290f299fd425d824a4eb677b9bb54a1d88517fcf1ee699b27d6a1ebec22"
+    },
+    {
+      "scale": "llama-153m",
+      "job": 178684,
+      "seconds_including_cleanup": 13.030956173876554,
+      "ratio_to_digital": [
+        1.320520407279094,
+        1.3200269586249922
+      ],
+      "evidence": "report/2026-10-31-llama-sout-performance/CURRENT_BEST_LLAMA153M_COMPLETE_UPDATE.json",
+      "evidence_sha256": "2a6a431558740fd5e006d2c643b034d877e6d6f100bfa322e2e3f04f967bc343"
+    }
+  ]
+}

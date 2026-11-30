@@ -1,0 +1,25 @@
+{
+  "job": 162259,
+  "leaderboard_id": "LB-013",
+  "technique": "adc-mapping-cache",
+  "source_files_verified": 13,
+  "files_added": 6,
+  "files_changed": 1,
+  "paths": [
+    "src/rpucuda/cuda/runtime_performance/adc_math/gaussian_adc_higher_owner.cu",
+    "src/rpucuda/cuda/runtime_performance/adc_math/gaussian_adc_mapping_cache.cu",
+    "src/rpucuda/cuda/runtime_performance/adc_math/gaussian_adc_mapping_cache.inc",
+    "src/rpucuda/cuda/runtime_performance/adc_math/higher_owner_partition_tables.inc",
+    "src/rpucuda/cuda/runtime_performance/adc_owner_host/native_ephemeral.cpp",
+    "src/rpucuda/cuda/runtime_performance/techniques/adc-mapping-cache.md",
+    "tools/runtime_performance/controls/final_adc_mapping_cache_parts.py",
+    "tools/runtime_performance/controls/final_adc_owner_parts.py"
+  ],
+  "passed": 39,
+  "actual_CUDA_passed": 21,
+  "skipped": 3,
+  "user_changes_preserved": true,
+  "native_extensions_unchanged": true,
+  "validation_scope": "source-byte recovery plus current-runtime CUDA smoke; no new candidate build or training claim",
+  "commit": "3a244620f8217b4d0f1a480d3623ec308009f913"
+}

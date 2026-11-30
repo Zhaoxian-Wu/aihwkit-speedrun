@@ -1,0 +1,11 @@
+{
+  "id": "tiny-tile-execution-b40-v1",
+  "benchmark": "benchmarks/tile_execution/benchmark_tiny.py",
+  "scope": "Stable complete Tiny training update",
+  "workload": "Frozen Tiny SAMP trainer, OWT, b40 x GA12, context 1024, FP32, per-vector bound management, one GPU; unpartitioned reference vs 128-wide physical tiles",
+  "measurement": "Record each arm's median of its seven prespecified stable update samples per pair. Keep the dataset version and snapshot paths, physical audit and startup/evaluation/checkpoint wall time separately. Keep the same trainer, input data and native extension in both arms.",
+  "metric": {"unit": "ms/update", "direction": "lower"},
+  "min_pairs": 3,
+  "min_gain_percent": 1.0,
+  "required_checks": ["real_cuda", "physical_initial_state", "data_order", "physical_updates", "transfer_clock"]
+}

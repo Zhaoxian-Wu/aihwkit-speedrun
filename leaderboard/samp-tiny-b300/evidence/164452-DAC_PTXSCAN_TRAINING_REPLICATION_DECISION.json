@@ -1,0 +1,120 @@
+{
+  "UTC": "2026-11-17T14:23:35.855468+00:00",
+  "status": "selected_after_both_independent_matched_gates",
+  "selected": true,
+  "whole_step_speed_verified": true,
+  "required_independent_matched_gates": 2,
+  "reviewed_independent_matched_gates": 2,
+  "both_gates_passed_both_own_cleanup_brackets": true,
+  "gates": [
+    {
+      "replicate": 1,
+      "job": 164386,
+      "manifest_sha256": "927bef3a77655b5822d068ae411fa9d0388311eb89b02eec1a4aaf81ae0f1f67",
+      "audit_path": "report/2026-10-31-llama-sout-performance/dac-ptxscan-training-independent-audit/G3_DAC_PTXSCAN_TRAINING_RESULTS.json",
+      "audit_sha256": "c55651cb2c5b894b5269c28125a5cf2c1e99ef7cff5453fae85f8ee3afe988c7",
+      "local_and_G3_audit_byte_identical": true,
+      "raw_files_verified": 64,
+      "all_primary_reads_fast_198": true,
+      "raw_candidate_seconds": 1.7391605110024102,
+      "candidate_seconds_including_amortized_final_cleanup": 1.7391757355494932,
+      "same_job_selected_pack_ON_bracket_seconds": [
+        1.7492079065123107,
+        1.7464556074992288
+      ],
+      "reduction_percent_including_cleanup": [
+        0.5735265045091364,
+        0.41683693066552063
+      ],
+      "same_job_digital_seconds": [
+        1.3671684199944139,
+        1.3664058835129254
+      ],
+      "ratio_to_digital_including_cleanup": [
+        1.2721005767208984,
+        1.2728104851819029
+      ],
+      "matched_gate_speed_verified": true,
+      "whole_step_speed_verified": false,
+      "required_independent_matched_gates": 2,
+      "candidate_peak_Torch_GiB": 142.99229097366333,
+      "candidate_peak_Torch_reserved_GiB": 145.212890625,
+      "full33_updates_fixed_evaluation_and_restore_passed": true,
+      "production_changed": false,
+      "full_budget_convergence_verified": false,
+      "native_RNG_cross_process_bitwise_guarantee": false
+    },
+    {
+      "replicate": 2,
+      "job": 164452,
+      "manifest_sha256": "927bef3a77655b5822d068ae411fa9d0388311eb89b02eec1a4aaf81ae0f1f67",
+      "audit_path": "report/2026-10-31-llama-sout-performance/dac-ptxscan-training-replicate2-independent-audit/G3_DAC_PTXSCAN_TRAINING_RESULTS.json",
+      "audit_sha256": "a921fb90dfc171044428e9169c8e12dcb388097662d2a2cdcb7356c33e489cec",
+      "local_and_G3_audit_byte_identical": true,
+      "raw_files_verified": 64,
+      "all_primary_reads_fast_198": true,
+      "raw_candidate_seconds": 1.7376510664762463,
+      "candidate_seconds_including_amortized_final_cleanup": 1.7376666995370407,
+      "same_job_selected_pack_ON_bracket_seconds": [
+        1.752351840492338,
+        1.7540400070138276
+      ],
+      "reduction_percent_including_cleanup": [
+        0.8380246829410298,
+        0.9334626012699521
+      ],
+      "same_job_digital_seconds": [
+        1.3665823619812727,
+        1.3661216254986357
+      ],
+      "ratio_to_digital_including_cleanup": [
+        1.2715418754693786,
+        1.2719707141029926
+      ],
+      "matched_gate_speed_verified": true,
+      "whole_step_speed_verified": false,
+      "required_independent_matched_gates": 2,
+      "candidate_peak_Torch_GiB": 142.99229097366333,
+      "candidate_peak_Torch_reserved_GiB": 145.212890625,
+      "full33_updates_fixed_evaluation_and_restore_passed": true,
+      "production_changed": false,
+      "full_budget_convergence_verified": false,
+      "native_RNG_cross_process_bitwise_guarantee": false
+    }
+  ],
+  "headline_replicate": 2,
+  "headline_job": 164452,
+  "headline_rule": "If both gates pass, canonical job/seconds use the second confirmatory job by fixed index, irrespective of which replicate is faster. Preserve and report BOTH gates, their own comparisons, arithmetic mean and ranges. Never select fastest replicate.",
+  "reporting_rule_sha256": "928524795ec515ba7104adc8d3f22bb83bfc06f77044acb7cf62aa2c96df9785",
+  "candidate_arithmetic_mean_of_two_medians_seconds": 1.738421217543267,
+  "candidate_median_range_seconds": [
+    1.7376666995370407,
+    1.7391757355494932
+  ],
+  "matched_reduction_percent_range": [
+    0.41683693066552063,
+    0.9334626012699521
+  ],
+  "ratio_to_own_digital_range": [
+    1.2715418754693786,
+    1.2728104851819029
+  ],
+  "core_library_sha256": "748c5ad73627b688d6222f548c2feeed7d2e47e9ba7c59ac5874c20608a58506",
+  "baseline_core_library_sha256": "ccf1c9c0314525e0a19caf9b364631e51d038ea79c8b4b362c23d46354af0bbc",
+  "common_aux_library_sha256": "0a38058b7b9040e79f30ed0c1bab1e45d12e6ed424f5786c802e45e20b2d1c8d",
+  "manifest_sha256": "927bef3a77655b5822d068ae411fa9d0388311eb89b02eec1a4aaf81ae0f1f67",
+  "no_third_statistical_retry": true,
+  "fastest_repeat_selected": false,
+  "full_budget_convergence_verified": false,
+  "native_RNG_cross_process_bitwise_guarantee": false,
+  "production_changed": false,
+  "goal_complete": false,
+  "limitations": [
+    "Two independent matched jobs, six prespecified primary samples per arm in each; this is a replicated directional gate, not a formal confidence interval.",
+    "Both jobs used the same hardware model and may use the same physical node; they are independent process lifetimes, not a broad hardware survey.",
+    "Both gate results and their own brackets are retained. Canonical job/seconds use fixed replicate2, irrespective of the faster repeat; cross-job absolute times are not causal gains.",
+    "Original ordinary shared-embedding atomic differences remain. Within-process raw/native/model equivalence does not guarantee cross-process native stochastic trajectories.",
+    "No full688 or multi-seed convergence or larger-scale performance qualification. Backward-only scan changes do not establish evaluation speed gains."
+  ],
+  "next": "Keep the qualified isolated PTX core for subsequent controlled experiments. Prioritize the measured head GEMM/ADC/memory-pass bottlenecks; first assess candidate savings and larger-shape guard coverage on CPU. Do not change production or global libraries; do not repeat parked ADC-rowmax or other unchanged GPU gates."
+}

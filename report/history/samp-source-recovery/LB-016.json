@@ -1,0 +1,21 @@
+{
+  "job": 163926,
+  "leaderboard_id": "LB-016",
+  "technique": "dac-warp-row-layout",
+  "source_files_verified": 21,
+  "files_added": 2,
+  "files_changed": 1,
+  "paths": [
+    "src/rpucuda/cuda/runtime_performance/dac_compact/core-build/dac_compact.inc",
+    "src/rpucuda/cuda/runtime_performance/techniques/dac-warp-row-layout.md",
+    "tools/runtime_performance/controls/dac_compact_native_dependency_proof.py",
+    "tools/runtime_performance/controls/dac_compact_warprow_model_controls.py"
+  ],
+  "passed": 39,
+  "actual_CUDA_passed": 21,
+  "skipped": 3,
+  "user_changes_preserved": true,
+  "native_extensions_unchanged": true,
+  "validation_scope": "source-byte recovery plus current-runtime CUDA smoke; no new candidate build or training claim",
+  "commit": "028f28f48ca6c097e13cb30805d1f1b72d7a3268"
+}

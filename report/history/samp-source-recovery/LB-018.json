@@ -1,0 +1,22 @@
+{
+  "job": 164862,
+  "leaderboard_id": "LB-018",
+  "technique": "cpu-performance-policy",
+  "source_files_verified": 19,
+  "files_added": 3,
+  "files_changed": 1,
+  "paths": [
+    "src/rpucuda/cuda/runtime_performance/dac_compact/core-build/dac_compact.inc",
+    "src/rpucuda/cuda/runtime_performance/techniques/cpu-performance-policy.md",
+    "tools/runtime_performance/cpu_policy/driver.py",
+    "tools/runtime_performance/cpu_policy/g3.sbatch",
+    "tools/runtime_performance/cpu_policy/step.py"
+  ],
+  "passed": 39,
+  "actual_CUDA_passed": 21,
+  "skipped": 3,
+  "user_changes_preserved": true,
+  "native_extensions_unchanged": true,
+  "validation_scope": "source-byte recovery plus current-runtime CUDA smoke; no new candidate build or training claim",
+  "commit": "d0163236fd878fe7b35be58af416a7db03e0344e"
+}

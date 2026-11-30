@@ -1,0 +1,78 @@
+{
+  "steps": 278,
+  "cadence": 13,
+  "evaluation_steps": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    13,
+    26,
+    39,
+    52,
+    65,
+    78,
+    91,
+    104,
+    117,
+    130,
+    143,
+    156,
+    169,
+    182,
+    195,
+    208,
+    221,
+    234,
+    247,
+    260,
+    273,
+    278
+  ],
+  "latest_saves": 31,
+  "periodic_extra_saves": [
+    50,
+    100,
+    150,
+    200,
+    250
+  ],
+  "best_save_range": [
+    0,
+    26
+  ],
+  "arms": {
+    "unpartitioned": {
+      "steady_step": 4.00101,
+      "evaluation": 1.3341558289830573,
+      "latest": 0.6924667630228214,
+      "best": 0.48413858003914356,
+      "estimate_seconds": [
+        1169.76945703625,
+        1182.3570601172678
+      ],
+      "source_phases": [
+        "unpartitioned-compact"
+      ]
+    },
+    "regular": {
+      "steady_step": 4.05206,
+      "evaluation": 1.1661017224832904,
+      "latest": 1.2073418690124527,
+      "best": 0.8417727659689263,
+      "estimate_seconds": [
+        1195.385024446435,
+        1217.271116361627
+      ],
+      "source_phases": [
+        "optimized",
+        "compact-resume"
+      ]
+    }
+  },
+  "relative_overhead_percent": [
+    2.189796224897589,
+    2.9529198430883863
+  ]
+}

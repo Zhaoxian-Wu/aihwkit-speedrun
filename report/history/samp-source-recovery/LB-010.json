@@ -1,0 +1,23 @@
+{
+  "job": 159874,
+  "leaderboard_id": "LB-010",
+  "technique": "adc-branch-selection",
+  "source_files_verified": 22,
+  "files_added": 4,
+  "files_changed": 1,
+  "paths": [
+    "src/rpucuda/cuda/runtime_performance/adc_host/final_adc_native_host.inc",
+    "src/rpucuda/cuda/runtime_performance/adc_math/gaussian_adc_branch_select.cu",
+    "src/rpucuda/cuda/runtime_performance/adc_math/gaussian_adc_branch_select.inc",
+    "src/rpucuda/cuda/runtime_performance/techniques/adc-branch-selection.md",
+    "tools/runtime_performance/controls/final_adc_branch_native.py",
+    "tools/runtime_performance/controls/first_native_branch_final_adc.py"
+  ],
+  "passed": 39,
+  "actual_CUDA_passed": 21,
+  "skipped": 3,
+  "user_changes_preserved": true,
+  "native_extensions_unchanged": true,
+  "validation_scope": "source-byte recovery plus current-runtime CUDA smoke; no new candidate build or training claim",
+  "commit": "8c7e7276aef566ab53232ab174842cf450aa9d53"
+}

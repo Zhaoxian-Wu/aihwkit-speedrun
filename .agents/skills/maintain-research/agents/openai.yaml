@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maintain Research"
+  short_description: "Audit evidence and refresh the leaderboard"
+  default_prompt: "Use $maintain-research to verify evidence and rebuild the leaderboard."

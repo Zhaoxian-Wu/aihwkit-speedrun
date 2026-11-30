@@ -1,0 +1,22 @@
+{
+  "job": 169853,
+  "leaderboard_id": "LB-019",
+  "technique": "adjacent-classification",
+  "source_files_verified": 11,
+  "files_added": 2,
+  "files_changed": 2,
+  "paths": [
+    "src/rpucuda/cuda/runtime_performance/classifier/cached_adjacent_native.inc",
+    "src/rpucuda/cuda/runtime_performance/classifier/flag_first_sparse_cached_adjacent.cu",
+    "src/rpucuda/cuda/runtime_performance/techniques/adjacent-classification.md",
+    "tools/runtime_performance/controls/bm_thread_rows_cached_parallel.py",
+    "tools/runtime_performance/controls/cached_parallel_native.py"
+  ],
+  "passed": 39,
+  "actual_CUDA_passed": 21,
+  "skipped": 3,
+  "user_changes_preserved": true,
+  "native_extensions_unchanged": true,
+  "validation_scope": "source-byte recovery plus current-runtime CUDA smoke; no new candidate build or training claim",
+  "commit": "db991b16330d8c817dde9a20ff223de91b13eed5"
+}

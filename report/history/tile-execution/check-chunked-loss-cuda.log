@@ -1,0 +1,5 @@
+bash: /home/zw868/.conda/envs/aihwkit-cuda-dev/lib/libtinfo.so.6: no version information available (required by bash)
+cuda 17 × 11, chunk 5, all ignored True matched
+cuda 513 × 517, chunk 137, all ignored False matched
+cuda 1025 × 50257, chunk 256, all ignored False matched
+cuda 8192 × 50257, chunk 1024, all ignored False matched

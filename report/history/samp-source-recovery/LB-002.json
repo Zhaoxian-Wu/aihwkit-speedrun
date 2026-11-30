@@ -1,0 +1,24 @@
+{
+  "job": 120788,
+  "leaderboard_id": "LB-002",
+  "technique": "bm-retry-reuse",
+  "source_files_verified": 12,
+  "files_added": 5,
+  "files_changed": 1,
+  "paths": [
+    "src/rpucuda/cuda/runtime_performance/common/bm_acceleration_io_hook.cpp",
+    "src/rpucuda/cuda/runtime_performance/common/flag_sparse_no_index.cu",
+    "src/rpucuda/cuda/runtime_performance/techniques/bm-retry-reuse.md",
+    "tools/runtime_performance/controls/bm_acceleration.py",
+    "tools/runtime_performance/controls/bm_flags.py",
+    "tools/runtime_performance/controls/prove_xorwow_jump.py",
+    "tools/runtime_performance/controls/rng_jump_plan.py"
+  ],
+  "passed": 39,
+  "actual_CUDA_passed": 21,
+  "skipped": 3,
+  "user_changes_preserved": true,
+  "native_extensions_unchanged": true,
+  "validation_scope": "source-byte recovery plus current-runtime CUDA smoke; no new candidate build or training claim",
+  "commit": "1d57d4b9af885b52eb51fe01a5a52265bf0a67a2"
+}

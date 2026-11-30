@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Beta Node"
+  short_description: "Track and stage one node for beta review"
+  default_prompt: "Use $review-beta-node to report the next user action."

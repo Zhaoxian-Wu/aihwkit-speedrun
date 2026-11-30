@@ -1,0 +1,30 @@
+{
+  "id": "pulse-update-small-batch-k-prefix",
+  "protocol": "pulse-update-constantstep-512-v1",
+  "created_utc": "2026-11-29T23:29:58+00:00",
+  "status": "blocked",
+  "hypothesis": "For ConstantStep 512 x 512 with batch 64, fusing per-sample K calculation and the K prefix sum into one CUDA kernel reduces the median paired tile.update latency by at least 1% while preserving pulse counts, weights and RNG behavior.",
+  "outcome": "The reference profile and matched timing were blocked because both local GPUs were busy. The build preflight ran offline. No candidate was built and no CUDA timing samples were collected.",
+  "environment": "Preflight only: RTX PRO 6000 Blackwell, NVIDIA driver 580.178.04, CUDA toolkit 12.9.86, SM120, MKL, aihwkit-cuda-dev; both devices busy",
+  "reference": {
+    "revision": "db991b16330d8c817dde9a20ff223de91b13eed5",
+    "build": null,
+    "command": "python3 -m benchmarks.pulse_update_rng.bench --json"
+  },
+  "candidate": {
+    "revision": null,
+    "build": null,
+    "command": "python3 -m benchmarks.pulse_update_rng.bench --json"
+  },
+  "checks": {
+    "real_cuda": "pending",
+    "pulse_weight_change": "pending",
+    "rng_contract": "pending"
+  },
+  "pairs": [],
+  "evidence": [
+    {
+      "path": "report/runs/pulse-update-small-batch-k-prefix/notes.md"
+    }
+  ]
+}
