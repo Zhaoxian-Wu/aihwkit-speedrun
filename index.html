@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An AI-assisted optimization project that increased AIHWKit simulator throughput 5.35× on the Tiny Llama 17M SAMP benchmark.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="AIHWKit Speedrun">
+  <meta property="og:description" content="Accelerating AIHWKit simulation for non-volatile-memory analog training.">
+  <meta property="og:type" content="website">
+  <title>AIHWKit Speedrun — Accelerating Analog Training Simulation</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4ca7'/%3E%3Cg stroke='white' stroke-width='2'%3E%3Cpath d='M9 6v20M16 6v20M23 6v20M6 9h20M6 16h20M6 23h20'/%3E%3C/g%3E%3Ccircle cx='23' cy='9' r='3' fill='%23d87822'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="throughput-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="site-name" href="#top"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v18M12 3v18M18 3v18M3 6h18M3 12h18M3 18h18"/></svg>AIHWKit Speedrun</a>
+      <nav class="masthead-links" aria-label="Quick links">
+        <a href="#workflow">Workflow</a>
+        <a href="#results">Results</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="project-wrap" id="top">
+    <aside class="project-toc" aria-label="Page contents">
+      <div class="project-toc-sticky">
+        <p class="project-toc-label">On this page</p>
+        <nav class="project-toc-nav" aria-label="Section navigation">
+          <a class="active" aria-current="location" href="#overview">Overview</a>
+          <a href="#introduction">Introduction</a>
+          <a href="#results">Throughput results</a>
+          <a class="toc-sub" href="#matched-controls">Matched controls</a>
+          <a href="#workflow">Auto-evolve workflow</a>
+          <a class="toc-sub" href="#benchmark">Benchmark protocol</a>
+          <a href="#optimizations">Optimization techniques</a>
+          <a href="#review">Lessons from code review</a>
+          <a href="#resources">Resources</a>
+          <a href="#references">References</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="project-main" id="main" tabindex="-1">
+      <section class="project-hero" aria-labelledby="project-title">
+        <p class="eyebrow">Analog in-memory computing</p>
+        <h1 id="project-title">Accelerating AIHWKit Simulation</h1>
+        <p class="project-subtitle">For non-volatile-memory analog training</p>
+        <p class="project-authors"><a href="https://zhaoxian-wu.github.io/">Zhaoxian Wu</a></p>
+        <p class="project-affiliations">Cornell University</p>
+        <a class="project-venue" href="https://abdelfattah-class.github.io/ece6950_adrs/">Course project of ECE 6950 · AI-Driven Systems Research</a>
+        <div class="project-links">
+          <a class="project-button" href="https://github.com/Zhaoxian-Wu/aihwkit-speedrun"><span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="5" r="2"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="5" r="2"/><path d="M7 7v10M17 7v3a4 4 0 0 1-4 4H7"/></svg></span><span class="button-label">Code</span></a>
+          <a class="project-button secondary" href="#results"><span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v17h17M8 16v-5M13 16V7M18 16V4"/></svg></span><span class="button-label">View results</span></a>
+        </div>
+      </section>
+
+      <div class="project-content">
+        <section class="tldr" id="overview" aria-labelledby="overview-heading">
+          <h2 id="overview-heading">Overview</h2>
+          <p>This course project explored whether a coding agent could improve a software library’s performance through <a href="#workflow">Auto-evolve</a>. We used AIHWKit as the test case, focusing on simulator throughput during Scale-Aligned Mixed Precision (SAMP) training.</p>
+          <p>Over about three weeks, Codex profiled the simulator, implemented changes, and tested them with almost no human intervention. Throughput rose from roughly <strong>54,000 tokens/s</strong> at baseline to <strong>288,000 tokens/s</strong> in the prespecified confirmation, about <strong>5.3×</strong> the original throughput.</p>
+        </section>
+
+        <section id="introduction" aria-labelledby="introduction-heading">
+          <h2 id="introduction-heading">Introduction</h2>
+          <h3>Computing where the weights are stored</h3>
+          <p>Neural networks repeatedly move weights between memory and compute units to perform matrix multiplication. Analog in-memory computing puts that operation inside a non-volatile memory array. The array stores weights as conductances and receives inputs as voltages. Ohm’s law gives the current through each device, and Kirchhoff’s current law sums those currents along the output lines to compute a matrix–vector product <a class="citation" href="#ref-1" aria-label="Reference 1">[1]</a>.</p>
+          <p>Computing where the weights are stored can reduce data movement. For selected inference workloads, Jain et al. <a class="citation" href="#ref-2" aria-label="Reference 2">[2]</a> projected energy-efficiency gains on the order of 10–100× at competitive throughput. Device noise, variation, and finite converter range and resolution affect the fidelity of analog operations, motivating noise and bound management <a class="citation" href="#ref-3" aria-label="Reference 3">[3]</a>. Noise management rescales inputs before analog reads. Bound management can retry a read at a smaller input scale when outputs exceed the converter range.</p>
+
+          <h3>Why simulation is expensive</h3>
+          <p>IBM’s Analog Hardware Acceleration Kit (AIHWKit) connects PyTorch layers and optimizers to a C++ and CUDA crossbar simulator <span class="citation">[<a href="#ref-3" aria-label="Reference 3">3</a>, <a href="#ref-4" aria-label="Reference 4">4</a>]</span>. Researchers can study device behavior before hardware fabrication, at the cost of simulating read noise, conversion, and pulse-based weight updates during training. The custom forward and backward operators and compensation paths add work to each simulated optimizer update.</p>
+          <p>Earlier work sped up specific parts of this process. Rasch et al. <a class="citation" href="#ref-5" aria-label="Reference 5">[5]</a> managed costly transfers from gradient accumulation matrices to weight matrices in CUDA. Büchel et al. introduced AIHWKit-Lightning <a class="citation" href="#ref-6" aria-label="Reference 6">[6]</a>. Its Triton implementation fused converter quantization with tiled matrix multiplication to reduce intermediate GPU memory traffic.</p>
+
+          <h3>What this project measures</h3>
+          <p>The project grew out of research on whether on-chip analog training can scale to billion-parameter Transformers <a class="citation" href="#ref-7" aria-label="Reference 7">[7]</a>. To evaluate the simulator changes, we fixed a Tiny Llama 17M workload with simulated electrochemical RAM (ECRAM), a 16-bit digital-to-analog converter (DAC), and a 9-bit analog-to-digital converter (ADC). We measured complete optimizer updates and paired analog simulation runs with digital FP32 runs to estimate the remaining simulator overhead on that workload.</p>
+        </section>
+
+        <section id="results" aria-labelledby="results-heading">
+          <h2 id="results-heading">Throughput results</h2>
+          <div class="result-strip" aria-label="Headline results">
+            <div><strong>288,969</strong><span>Confirmed tokens/s</span></div>
+            <div><strong>5.35×</strong><span>Vs. original SAMP baseline</span></div>
+            <div><strong>304,084</strong><span>Historical peak tokens/s</span></div>
+          </div>
+
+          <figure class="throughput-figure" aria-labelledby="throughput-heading">
+            <h3 id="throughput-heading">SAMP throughput over the optimization search</h3>
+            <noscript><p><a href="throughput-progress-data.csv" download>Download all 25 throughput observations (CSV)</a></p></noscript>
+            <div id="throughput-interactive" hidden>
+              <div class="chart-legend" aria-hidden="true">
+                <span><i class="legend-measured"></i>Measured SAMP</span>
+                <span><i class="legend-record"></i>Running maximum</span>
+                <span><i class="legend-digital"></i>Paired digital FP32</span>
+              </div>
+              <canvas id="throughput-chart" aria-hidden="true"></canvas>
+              <div class="chart-selection">
+                <label for="observation">Inspect an observation</label>
+                <select id="observation"></select>
+                <p id="observation-detail" role="status"></p>
+              </div>
+            </div>
+            <figcaption>25 selected Slurm observations from Oct 31 to Nov 19, 2026 (New York time), including the baseline, 19 new highs, and five below the running maximum. The blue SAMP line steps at each new observation. The orange line connects the running maxima with straight segments. The original jobs used different nodes, builds, and some timing windows.</figcaption>
+          </figure>
+
+          <details class="milestones">
+            <summary>Selected milestones and exact values</summary>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Milestone</th><th scope="col">s/update</th><th scope="col">Tokens/s</th><th scope="col">Baseline ratio</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Original SAMP baseline</th><td>9.0962</td><td>54,035.98</td><td>1.00×</td></tr>
+                  <tr><th scope="row">Embedding/head row reuse</th><td>4.1821</td><td>117,530.46</td><td>2.18×</td></tr>
+                  <tr><th scope="row">Cached BM row classification</th><td>2.6770</td><td>183,605.97</td><td>3.40×</td></tr>
+                  <tr><th scope="row">Combined BM and row-statistics loss</th><td>2.3370</td><td>210,323.61</td><td>3.89×</td></tr>
+                  <tr><th scope="row">Parallel final ADC</th><td>1.9580</td><td>251,038.00</td><td>4.65×</td></tr>
+                  <tr><th scope="row">Ordered DAC compaction</th><td>1.7261</td><td>284,759.87</td><td>5.27×</td></tr>
+                  <tr><th scope="row">Weight-load locality</th><td>1.6474</td><td>298,365.73</td><td>5.52×</td></tr>
+                  <tr><th scope="row">Final classifier, first replicate</th><td>1.6164</td><td>304,083.65</td><td>5.63×</td></tr>
+                  <tr><th scope="row">Final classifier, prespecified confirmation</th><td>1.7009</td><td>288,969.41</td><td>5.35×</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <div class="callout" id="matched-controls">
+            <h3>Matched controls for the final classifier</h3>
+            <p>Each Slurm job ran the new classifier between two original-scan controls with the other settings fixed. It reduced complete-update time against both controls by <strong>0.97–1.20%</strong> in the first replicate and <strong>0.36–0.94%</strong> in the prespecified confirmation. The confirmation’s paired digital FP32 run reached 358,795.55 tokens/s.</p>
+          </div>
+        </section>
+
+        <section id="workflow" aria-labelledby="workflow-heading">
+          <h2 id="workflow-heading">Auto-evolve workflow</h2>
+          <p>Inspired by AlphaEvolve <a class="citation" href="#ref-8" aria-label="Reference 8">[8]</a>, Codex ran this loop for about three weeks. Experiment records captured the candidate, its validation scope, and the decision that informed the next proposal.</p>
+          <ol class="workflow-steps">
+            <li><strong>Profile</strong><span>Trace CPU operators and CUDA kernels over a complete update.</span></li>
+            <li><strong>Propose and implement</strong><span>Isolate one candidate in a Git worktree.</span></li>
+            <li><strong>Check correctness</strong><span>Run regression tests and targeted numerical or RNG checks.</span></li>
+            <li><strong>Benchmark and record</strong><span>Time passing candidates against controls and log the outcome.</span></li>
+          </ol>
+          <p>In the representative run, PyTorch Profiler traced update 33. We grouped CPU operator and CUDA kernel timings by operation and accounted for overlap between host waits and GPU activity. The throughput runs used separate, unprofiled update timings.</p>
+          <p>Correctness tests covered floating-point outputs and random-number consumption before full-update timing. One ADC indexing variant passed component checks, then gave mixed timing results against the selected configuration. It was set aside before full-update qualification.</p>
+          <div id="benchmark" class="benchmark">
+            <h3>Benchmark protocol</h3>
+            <dl>
+              <div><dt>Model</dt><dd>Tiny Llama 17M</dd></div>
+              <div><dt>GPU and math</dt><dd>One NVIDIA B300, FP32/math</dd></div>
+              <div><dt>Training batch</dt><dd>80 per microbatch × 6 = 480</dd></div>
+              <div><dt>Context length</dt><dd>1,024 tokens</dd></div>
+              <div><dt>Simulated device</dt><dd>ECRAM, 16-bit DAC, 9-bit ADC</dd></div>
+              <div><dt>Tokens per update</dt><dd>491,520</dd></div>
+            </dl>
+            <p>Throughput divides tokens per update by median complete-update time, including amortized final cleanup where recorded. The two final replicates timed updates 27–32 with profiling disabled. Timing excludes queueing, initialization, evaluation, and checkpoint saving.</p>
+          </div>
+        </section>
+
+        <section id="optimizations" aria-labelledby="optimizations-heading">
+          <h2 id="optimizations-heading">Optimization techniques</h2>
+          <div class="comparison-grid">
+            <div>
+              <h3>Reuse row results and fuse loss</h3>
+              <p>During a bound-management retry, an unchanged prepared row can reuse its raw matrix–vector product. The retry still applies output noise and ADC conversion. Row reuse cut update time from 6.827 s to 4.182 s in a matched test. Later candidates reused preparation, cached row classifications, and fused negative log-likelihood with row statistics.</p>
+            </div>
+            <div>
+              <h3>Parallelize ADC and compact DAC work</h3>
+              <p>Parallel output conversion reached 251,038 tokens/s at its milestone. Later variants refined branch selection and random-number ownership. Input conversion pooled buffers with CUDA events and compacted work in its original order. The ordered compaction milestone reached 284,760 tokens/s.</p>
+            </div>
+          </div>
+          <p>A deterministic audit of the final classifier found exact agreement in logits, loss, embedding inputs, the random-number quantities checked, and all 20 tested gradients. Stochastic comparisons used the variation across repeated reference runs.</p>
+        </section>
+
+        <section id="review" aria-labelledby="review-heading">
+          <h2 id="review-heading">Lessons from code review</h2>
+          <p>A faster implementation that passes numerical checks can still be difficult to maintain. During integration review, I looked for the simplest implementation that preserved the tested behavior on the intended hardware. Three decisions about row-result reuse show how that changed the design.</p>
+          <div class="review-item">
+            <h3>From runtime injection to native integration</h3>
+            <p>Codex loaded a shared library into the process running an already-compiled AIHWKit extension. The hook intercepted matrix multiplication in the language-model head. On bound-management retries, it reused results for unchanged prepared input rows and recomputed the rows that changed. Holding the binaries fixed made it possible to compare enabled and disabled trials, including alternating the two within the same process.</p>
+            <p>The archived change added 28 files and 5,162 lines. Five files directly implemented or verified row reuse. The others included earlier components, alternate hooks, documentation, and source snapshots. The adapter depended on the loaded libraries, assumptions about callers, and buffer lifetimes. For integration, I asked Codex to put the reuse state in the native bound-management loop, where AIHWKit’s normal build and call path could exercise it. The native implementation needed its own correctness and performance checks.</p>
+          </div>
+          <div class="review-item">
+            <h3>Keep experiment controls in the benchmark harness</h3>
+            <p>Codex exposed <code>bm_reuse_rows</code> as a public option so it could compare the two paths within one native build. That made a temporary experiment a public configuration choice that the library would need to document, test, and support. The intended runtime could enable reuse on eligible calls and fall back to the original computation when its internal checks failed.</p>
+            <p>We changed the workflow so the benchmark harness selects between a reusable baseline package built from a pinned, unmodified commit and a separately built candidate. The two runs use separate processes, verify which Python package and native extension loaded, and share the same benchmark settings. Experiment-only switches and bindings are removed before review.</p>
+          </div>
+          <div class="review-item">
+            <h3>Validate hardware specialization on each target stack</h3>
+            <p>A custom CUDA kernel for the changed rows ran only on compute capability 10.3 with cuBLAS 12.8.4, the stack on which Codex had verified agreement with the reference matrix multiplication. Other stacks fell back to the original path. That restriction matched the kernel’s validation scope.</p>
+            <p>The reuse rule itself applies more broadly. Weights stay fixed during a forward pass, so a bitwise-identical input row after noise management and DAC processing can reuse its raw matrix–vector product. Each retry still applies output noise, ADC conversion, clipping, and scaling. Review called for a portable implementation with checks for actual capability and numerical requirements, followed by correctness and performance testing on each target stack.</p>
+          </div>
+          <h3>Open questions for automated optimization</h3>
+          <p>Reviewers currently catch unnecessary complexity after a search and use those findings to update the agent’s instructions. An open question is how to account for maintenance cost during the search itself while allowing specialization when correctness or measured performance justifies it. Generated changes still need design review and validation before upstream integration.</p>
+          <p>The reported runs also leave open full-budget and multiseed convergence, bitwise stochastic agreement across native training processes, and performance on physical non-volatile memory hardware.</p>
+        </section>
+
+        <section id="resources" aria-labelledby="resources-heading">
+          <h2 id="resources-heading">Resources</h2>
+          <div class="resource-list">
+            <div><a href="throughput-progress-data.csv" download>Frozen throughput data (CSV)</a><p>All 25 plotted observations and their source identifiers.</p></div>
+            <div><a href="https://github.com/Zhaoxian-Wu/aihwkit-speedrun/tree/main/leaderboard/samp-tiny-b300">Historical leaderboard and evidence</a><p>Job records, measurement contract, and implementation provenance.</p></div>
+            <div><a href="https://github.com/IBM/aihwkit">IBM AIHWKit</a><p>The open-source analog hardware simulator.</p></div>
+            <div><a href="https://zhaoxian-wu.github.io/scalable-analog-training/">Making Analog Training Scale</a><p>The research project behind the SAMP workload and the template for this site.</p></div>
+          </div>
+        </section>
+
+        <section id="references" aria-labelledby="references-heading">
+          <h2 id="references-heading">References</h2>
+          <ol class="references-list">
+            <li id="ref-1">Manuel Le Gallo et al. Demonstration of 4-quadrant analog in-memory matrix multiplication in a single modulation. <cite>npj Unconventional Computing</cite>, 1:11, 2024. <a href="https://doi.org/10.1038/s44335-024-00010-4">DOI</a></li>
+            <li id="ref-2">Shubham Jain et al. A Heterogeneous and Programmable Compute-In-Memory Accelerator Architecture for Analog-AI Using Dense 2-D Mesh. <cite>IEEE Transactions on Very Large Scale Integration (VLSI) Systems</cite>, 31(1):114–127, 2023. <a href="https://doi.org/10.1109/TVLSI.2022.3221390">DOI</a></li>
+            <li id="ref-3">Manuel Le Gallo, Corey Lammie, Julian Buechel, Fabio Carta, Omobayode Fagbohungbe, Charles Mackin, Hsinyu Tsai, Vijay Narayanan, Abu Sebastian, Kaoutar El Maghraoui, and Malte J. Rasch. Using the IBM Analog In-Memory Hardware Acceleration Kit for Neural Network Training and Inference. <cite>APL Machine Learning</cite>, 1(4):041102, 2023. <a href="https://doi.org/10.1063/5.0168089">DOI</a></li>
+            <li id="ref-4">Malte J. Rasch, Diego Moreda, Tayfun Gokmen, Manuel Le Gallo, Fabio Carta, Cindy Goldberg, Abu Sebastian, and Vijay Narayanan. A Flexible and Fast PyTorch Toolkit for Simulating Training and Inference on Analog Crossbar Arrays. <cite>IEEE International Conference on Artificial Intelligence Circuits and Systems (AICAS)</cite>, 2021. <a href="https://doi.org/10.1109/AICAS51828.2021.9458494">DOI</a></li>
+            <li id="ref-5">Malte J. Rasch, Fabio Carta, Omobayode Fagbohungbe, and Tayfun Gokmen. Fast and robust analog in-memory deep neural network training. <cite>Nature Communications</cite>, 15:7133, 2024. <a href="https://doi.org/10.1038/s41467-024-51221-z">DOI</a></li>
+            <li id="ref-6">Julian Büchel, William Simon, Corey Lammie, Giovanni Acampa, Kaoutar El Maghraoui, Manuel Le Gallo, and Abu Sebastian. AIHWKIT-Lightning: A Scalable HW-Aware Training Toolkit for Analog In-Memory Computing. <cite>Workshop on Machine Learning with New Compute Paradigms</cite>, NeurIPS, 2024. <a href="https://github.com/IBM/aihwkit-lightning">Project repository</a></li>
+            <li id="ref-7">Zhaoxian Wu, Tayfun Gokmen, Omobayode Fagbohungbe, T. Patrick Xiao, and Tianyi Chen. Making Analog Training Scale: Co-Designing Mapping, Optimizer, and Converters. 2026. <a href="https://arxiv.org/abs/2609.36584">arXiv:2609.36584</a></li>
+            <li id="ref-8">Alexander Novikov et al. AlphaEvolve: A coding agent for scientific and algorithmic discovery. 2025. <a href="https://arxiv.org/abs/2506.13131">arXiv:2506.13131</a></li>
+          </ol>
+        </section>
+
+        <footer class="project-footer">
+          <span>AIHWKit Speedrun · Cornell University</span>
+          <a href="#top">Back to top ↑</a>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
