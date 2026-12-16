@@ -12,7 +12,8 @@ This is the **record-high envelope of the 25 displayed milestones in the 2026-11
 
 - [Original plotted observations](evidence/figure-20261120/throughput-progress-data.json) and [figure](evidence/figure-20261120/sout-iteration-throughput.pdf)
 - [Frozen machine-readable leaderboard](leaderboard.json) and [original decision evidence](evidence/)
+- [AIHWKit implementation history on `auto-evolve`](https://github.com/Zhaoxian-Wu/aihwkit/tree/auto-evolve)
 - [Job-to-commit map](commits.json), [source recovery plan](source-plan.json), and [historical validation](../../report/history/samp-source-recovery/)
 - [Current qualified comparisons](../../README.md#qualified-comparisons)
 
-The recovered implementation commits are in AIHWKit's `auto-evolve` history. Per-technique notes link each job to the exact original timing field and archived source references. Run `python3 scripts/research.py check` from the research repository root to recompute the historical timing values and strict record envelope using only this checkout.
+Each implementation commit in the [homepage leaderboard](../../README.md#historical-samp-tiny-on-b300) links to the exact AIHWKit revision for that result. Per-technique notes link each job to the exact original timing field and archived source references. Run `python3 scripts/research.py check` from the research repository root to recompute the historical timing values and strict record envelope using only this checkout.

@@ -211,9 +211,14 @@ def render_history(history):
         throughput = row["tokens_per_second"]
         increase = "baseline" if previous is None else f"{100 * (throughput / previous - 1):+.3f}%"
         commit = row["implementation_commit"]
+        implementation = "`baseline`"
+        if commit:
+            implementation = (
+                f"[`{commit[:12]}`](https://github.com/Zhaoxian-Wu/aihwkit/commit/{commit})"
+            )
         lines.append(
             f"| [{identifier}]({note.as_posix()}) | {row['completed_time']} | {row['job']} | "
-            f"{row['title']} | {throughput:,.2f} | {increase} | `{commit[:12] if commit else 'baseline'}` |"
+            f"{row['title']} | {throughput:,.2f} | {increase} | {implementation} |"
         )
         previous = throughput
     lines += [
