@@ -47,13 +47,13 @@ Highest displayed result **304,083.65 tokens/s** (job 169853). Prespecified conf
 <details>
 <summary>Other displayed historical observations</summary>
 
-| Job | Original stage | tokens/s |
+| Job | Stage | tokens/s |
 |---:|---|---:|
-| 123351 | 稀疏行路径 | 192,127.00 |
-| 161128 | 八分区 ADC | 270,880.04 |
-| 164452 | PTX 有序扫描：确认轮 | 282,862.07 |
-| 164973 | 固定 CPU performance：第2轮 | 301,438.34 |
-| 169878 | 相邻元素分类扫描：第2轮 | 288,969.41 |
+| 123351 | Sparse row path | 192,127.00 |
+| 161128 | Eight-partition ADC | 270,880.04 |
+| 164452 | PTX ordered scan (confirmation run) | 282,862.07 |
+| 164973 | Fixed CPU performance governor (round 2) | 301,438.34 |
+| 169878 | Adjacent-element classification scan (round 2) | 288,969.41 |
 
 </details>
 
@@ -67,6 +67,19 @@ The gain column is the median of the paired percentage gains.
 No new run has qualified.
 
 <!-- END LEADERBOARD -->
+
+## Check evidence and build the site offline
+
+From the repository root, use Python 3.9 or newer:
+
+```bash
+python3 scripts/research.py check
+python3 website/build.py
+```
+
+Both commands use only the Python standard library, as documented in
+[requirements.txt](requirements.txt). They run without an AIHWKit checkout,
+`load_env.sh`, or CUDA. The site build writes to `website/dist/`.
 
 ## Connect the AIHWKit checkout
 

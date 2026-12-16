@@ -2,7 +2,8 @@
 
 [Live project page](https://zhaoxian-wu.github.io/aihwkit-speedrun/)
 
-Build and preview the site from the repository root with Python 3.
+Build and preview the site from the repository root with Python 3.9 or newer.
+The build uses only the standard library. See [requirements.txt](../requirements.txt).
 
 ```sh
 python3 website/build.py

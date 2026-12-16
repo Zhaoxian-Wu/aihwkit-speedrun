@@ -576,6 +576,7 @@
     {
       "job": 123351,
       "stage": "稀疏行路径",
+      "stage_en": "Sparse row path",
       "completed_time": "2026-11-04T01:25:43-05:00",
       "scale": "llama-17m",
       "G": 480,
@@ -596,6 +597,7 @@
     {
       "job": 161128,
       "stage": "八分区 ADC",
+      "stage_en": "Eight-partition ADC",
       "completed_time": "2026-11-16T13:07:38-05:00",
       "scale": "llama-17m",
       "G": 480,
@@ -616,6 +618,7 @@
     {
       "job": 164452,
       "stage": "PTX 有序扫描：确认轮",
+      "stage_en": "PTX ordered scan (confirmation run)",
       "completed_time": "2026-11-17T09:22:27-05:00",
       "scale": "llama-17m",
       "G": 480,
@@ -638,6 +641,7 @@
     {
       "job": 164973,
       "stage": "固定 CPU performance：第2轮",
+      "stage_en": "Fixed CPU performance governor (round 2)",
       "completed_time": "2026-11-17T11:22:29-05:00",
       "scale": "llama-17m",
       "G": 480,
@@ -660,6 +664,7 @@
     {
       "job": 169878,
       "stage": "相邻元素分类扫描：第2轮",
+      "stage_en": "Adjacent-element classification scan (round 2)",
       "completed_time": "2026-11-19T12:36:15-05:00",
       "scale": "llama-17m",
       "G": 480,

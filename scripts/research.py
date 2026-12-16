@@ -76,6 +76,7 @@ def verify_history():
             "historical observations differ from the frozen figure")
     for row, saved in zip(other, board["not_record_highs"]):
         require(same_observation(row, saved), f'job {row["job"]}: omitted observation differs')
+        require(nonempty(saved.get("stage_en")), f'job {row["job"]}: missing English stage label')
     for index, (row, record) in enumerate(zip(records, board["record_highs"])):
         require(same_observation(row, record),
                 f'job {row["job"]}: leaderboard evidence differs')
@@ -220,10 +221,10 @@ def render_history(history):
         "<details>",
         "<summary>Other displayed historical observations</summary>",
         "",
-        "| Job | Original stage | tokens/s |",
+        "| Job | Stage | tokens/s |",
         "|---:|---|---:|",
     ]
-    lines += [f"| {row['job']} | {row['stage']} | {row['tokens_per_second']:,.2f} |" for row in other]
+    lines += [f"| {row['job']} | {row['stage_en']} | {row['tokens_per_second']:,.2f} |" for row in other]
     lines += [
         "",
         "</details>",

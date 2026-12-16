@@ -1,0 +1,2 @@
+# Offline evidence validation (scripts/research.py) and site build (website/build.py).
+# Python 3.9 or newer. Both commands use only the standard library.
